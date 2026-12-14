@@ -1,0 +1,22 @@
+diff --git a/contracts/logic/Globals.sol b/contracts/logic/Globals.sol
+--- a/contracts/logic/Globals.sol
++++ b/contracts/logic/Globals.sol
+@@ -37,15 +37,14 @@
+ 
+ struct CommitmentCiphertext {
+   bytes32[4] ciphertext; // Ciphertext order: IV & tag (16 bytes each), encodedMPK (senderMPK XOR receiverMPK), random & amount (16 bytes each), token
+-  bytes32 blindedSenderViewingKey;
+-  bytes32 blindedReceiverViewingKey;
+-  bytes annotationData; // Only for sender to decrypt
++  bytes kemCiphertext; // ML-KEM-768 encapsulation to the receiver's viewing key (1,088 bytes), replacing the two blinded Curve25519 viewing keys
++  bytes annotationData; // Only for sender to decrypt; also carries the KEM shared secret encrypted to the sender
+   bytes memo; // Added to note ciphertext for decryption
+ }
+ 
+ struct ShieldCiphertext {
+   bytes32[3] encryptedBundle; // IV shared (16 bytes), tag (16 bytes), random (16 bytes), IV sender (16 bytes), receiver viewing public key (32 bytes)
+-  bytes32 shieldKey; // Public key to generate shared key from
++  bytes kemCiphertext; // ML-KEM-768 encapsulation to the receiver's viewing key (1,088 bytes), replacing the ephemeral Curve25519 shield key
+ }
+ 
+ enum UnshieldType {

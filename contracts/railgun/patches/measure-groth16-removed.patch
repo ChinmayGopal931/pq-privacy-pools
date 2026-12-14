@@ -1,0 +1,15 @@
+diff --git a/contracts/logic/Verifier.sol b/contracts/logic/Verifier.sol
+--- a/contracts/logic/Verifier.sol
++++ b/contracts/logic/Verifier.sol
+@@ -85,6 +85,11 @@
+    * @return transaction validity
+    */
+   function verify(Transaction calldata _transaction) public view returns (bool, bytes32) {
++    // Measurement only: the Groth16 check removed, the bound parameters still hashed
++    return (true, bytes32(hashBoundParams(_transaction.boundParams)));
++  }
++
++  function verifyRemoved(Transaction calldata _transaction) internal view returns (bool, bytes32) {
+     uint256 nullifiersLength = _transaction.nullifiers.length;
+     uint256 commitmentsLength = _transaction.commitments.length;
+ 

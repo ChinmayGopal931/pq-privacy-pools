@@ -1,0 +1,67 @@
+diff --git a/contracts/logic/Commitments.sol b/contracts/logic/Commitments.sol
+--- a/contracts/logic/Commitments.sol
++++ b/contracts/logic/Commitments.sol
+@@ -7,8 +7,6 @@
+ import { Initializable } from "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
+ 
+ import { SNARK_SCALAR_FIELD } from "./Globals.sol";
+-
+-import { PoseidonT3 } from "./Poseidon.sol";
+ 
+ /**
+  * @title Commitments
+@@ -106,7 +104,17 @@
+    * @return hash result
+    */
+   function hashLeftRight(bytes32 _left, bytes32 _right) public pure returns (bytes32) {
+-    return PoseidonT3.poseidon([_left, _right]);
++    bytes32 result;
++
++    // Keccak-256 of the two children, reduced into the BN254 scalar field for as long as a Groth16 proof checks it
++    // solhint-disable-next-line no-inline-assembly
++    assembly {
++      mstore(0x00, _left)
++      mstore(0x20, _right)
++      result := mod(keccak256(0x00, 0x40), SNARK_SCALAR_FIELD)
++    }
++
++    return result;
+   }
+ 
+   /**
+diff --git a/contracts/logic/RailgunLogic.sol b/contracts/logic/RailgunLogic.sol
+--- a/contracts/logic/RailgunLogic.sol
++++ b/contracts/logic/RailgunLogic.sol
+@@ -15,7 +15,6 @@
+ import { Verifier } from "./Verifier.sol";
+ import { Commitments } from "./Commitments.sol";
+ import { TokenBlocklist } from "./TokenBlocklist.sol";
+-import { PoseidonT4 } from "./Poseidon.sol";
+ 
+ // Core validation logic should remain here
+ 
+@@ -202,13 +201,18 @@
+   function hashCommitment(
+     CommitmentPreimage memory _commitmentPreimage
+   ) public pure returns (bytes32) {
++    // Keccak-256 of the note's fields, reduced into the BN254 scalar field for as long as a Groth16 proof checks it
+     return
+-      PoseidonT4.poseidon(
+-        [
+-          _commitmentPreimage.npk,
+-          getTokenID(_commitmentPreimage.token),
+-          bytes32(uint256(_commitmentPreimage.value))
+-        ]
++      bytes32(
++        uint256(
++          keccak256(
++            abi.encode(
++              _commitmentPreimage.npk,
++              getTokenID(_commitmentPreimage.token),
++              bytes32(uint256(_commitmentPreimage.value))
++            )
++          )
++        ) % SNARK_SCALAR_FIELD
+       );
+   }
+ 

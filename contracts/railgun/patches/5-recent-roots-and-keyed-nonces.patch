@@ -1,0 +1,84 @@
+diff --git a/contracts/logic/Commitments.sol b/contracts/logic/Commitments.sol
+--- a/contracts/logic/Commitments.sol
++++ b/contracts/logic/Commitments.sol
+@@ -6,7 +6,7 @@
+ // OpenZeppelin v4
+ import { Initializable } from "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
+ 
+-import { SNARK_SCALAR_FIELD } from "./Globals.sol";
++import { SNARK_SCALAR_FIELD, RECENT_ROOT_ADDRESS } from "./Globals.sol";
+ 
+ /**
+  * @title Commitments
+@@ -229,7 +229,12 @@
+ 
+     // Update the Merkle tree root
+     merkleRoot = _leafHashes[0];
+-    rootHistory[treeNumber][merkleRoot] = true;
++
++    // Publish the root to the EIP-8272 recent root contract instead of storing it here: one root source per tree
++    // (salt = tree number). Spends prove the root through the transaction's recent_root_verify frame.
++    // solhint-disable-next-line avoid-low-level-calls
++    (bool published, ) = RECENT_ROOT_ADDRESS.call(abi.encodePacked(bytes32(treeNumber), merkleRoot));
++    require(published, "Commitments: Root not published");
+   }
+ 
+   /**
+diff --git a/contracts/logic/Globals.sol b/contracts/logic/Globals.sol
+--- a/contracts/logic/Globals.sol
++++ b/contracts/logic/Globals.sol
+@@ -8,6 +8,9 @@
+ // Use 0x000000000000000000000000000000000000dEaD as an alternative known burn address
+ // https://etherscan.io/address/0x000000000000000000000000000000000000dEaD
+ address constant VERIFICATION_BYPASS = 0x000000000000000000000000000000000000dEaD;
++
++// EIP-8272 recent root contract: roots written here can be verified by a frame transaction's recent_root_verify frame
++address constant RECENT_ROOT_ADDRESS = 0x8272D9679689Ea2f307140CdF9002D27dC00Ffff;
+ 
+ bytes32 constant ACCEPT_RAILGUN_RESPONSE = keccak256(abi.encodePacked("Accept Railgun Session"));
+ 
+diff --git a/contracts/logic/RailgunLogic.sol b/contracts/logic/RailgunLogic.sol
+--- a/contracts/logic/RailgunLogic.sol
++++ b/contracts/logic/RailgunLogic.sol
+@@ -430,9 +430,9 @@
+     // ChainID should match the current EVM chainID
+     if (_transaction.boundParams.chainID != block.chainid) return (false, "ChainID mismatch", "");
+ 
+-    // Merkle root must be a seen historical root
+-    if (!Commitments.rootHistory[_transaction.boundParams.treeNumber][_transaction.merkleRoot])
+-      return (false, "Invalid Merkle Root", "");
++    // The Merkle root is checked by the protocol before execution: the transaction's EIP-8272 recent_root_verify
++    // frame proves (source of this tree, slot, merkleRoot) is a recent root, and the pool's VERIFY frame checks that
++    // frame. A local chain has no frame transactions, so this build accepts the root as given.
+ 
+     if (_transaction.boundParams.unshield != UnshieldType.NONE) {
+       // Ensure ciphertext length matches the commitments length (minus 1 for unshield output)
+@@ -486,25 +486,9 @@
+     uint256 _commitmentsStartOffset,
+     CommitmentCiphertext[] memory _ciphertext
+   ) internal returns (uint256) {
+-    // Loop through each nullifier
+-    for (
+-      uint256 nullifierIter = 0;
+-      nullifierIter < _transaction.nullifiers.length;
+-      nullifierIter += 1
+-    ) {
+-      // If nullifier has been seen before revert
+-      require(
+-        !Commitments.nullifiers[_transaction.boundParams.treeNumber][
+-          _transaction.nullifiers[nullifierIter]
+-        ],
+-        "RailgunLogic: Note already spent"
+-      );
+-
+-      // Set nullifier to seen
+-      Commitments.nullifiers[_transaction.boundParams.treeNumber][
+-        _transaction.nullifiers[nullifierIter]
+-      ] = true;
+-    }
++    // Nullifiers are EIP-8250 single-use nonce keys of the pool: the protocol refuses a used key before execution and
++    // consumes them when the pool's VERIFY frame approves payment, so the contract no longer stores them. A local
++    // chain has no keyed nonces, so this build does not refuse a spent note by itself.
+ 
+     // Emit nullifier event
+     emit Nullified(_transaction.boundParams.treeNumber, _transaction.nullifiers);
