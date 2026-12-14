@@ -1,0 +1,15 @@
+trace dumped to <work>/traces/privacy-pools-32-32-fixture-1 in 0.03 s: rows [2030, 1798, 1186, 1174, 141, 71], memory 2^16, bytecode 2^13, 6400 cycles
+trace dumped to <work>/traces/railgun-2x2-16-fixture-1 in 0.03 s: rows [1976, 1747, 518, 226, 69, 65], memory 2^16, bytecode 2^13, 4601 cycles
+trace dumped to <work>/traces/railgun-1x2-16-fixture-1 in 0.03 s: rows [1219, 1239, 336, 114, 35, 65], memory 2^16, bytecode 2^13, 3008 cycles
+trace dumped to <work>/traces/synthetic-65 in 0.02 s: rows [65, 585, 720, 397, 68, 65], memory 2^16, bytecode 2^11, 1900 cycles
+trace dumped to <work>/traces/synthetic-71 in 0.02 s: rows [71, 639, 786, 433, 74, 71], memory 2^16, bytecode 2^11, 2074 cycles
+trace dumped to <work>/traces/synthetic-512 in 0.03 s: rows [512, 4608, 5637, 3079, 515, 512], memory 2^16, bytecode 2^11, 14863 cycles
+trace dumped to <work>/traces/synthetic-4096 in 0.13 s: rows [4096, 36864, 45061, 24583, 4099, 4096], memory 2^18, bytecode 2^11, 118799 cycles
+trace dumped to <work>/traces/privacy-pools-32-32-fixture-2 in 0.01 s: rows [2030, 1798, 1186, 1174, 141, 71], memory 2^16, bytecode 2^13, 6400 cycles
+trace dumped to <work>/traces/privacy-pools-32-32-fixture-1 in 0.03 s: rows [2030, 1798, 1186, 1174, 141, 71], memory 2^16, bytecode 2^13, 6400 cycles
+trace dumped to <work>/traces/railgun-2x2-16-fixture-1 in 0.03 s: rows [1976, 1747, 518, 226, 69, 65], memory 2^16, bytecode 2^13, 4601 cycles
+trace dumped to <work>/traces/railgun-1x2-16-fixture-1 in 0.03 s: rows [1219, 1239, 336, 114, 35, 65], memory 2^16, bytecode 2^13, 3008 cycles
+trace dumped to <work>/traces/synthetic-65 in 0.02 s: rows [65, 585, 720, 397, 68, 65], memory 2^16, bytecode 2^11, 1900 cycles
+trace dumped to <work>/traces/synthetic-71 in 0.01 s: rows [71, 639, 786, 433, 74, 71], memory 2^16, bytecode 2^11, 2074 cycles
+trace dumped to <work>/traces/synthetic-512 in 0.03 s: rows [512, 4608, 5637, 3079, 515, 512], memory 2^16, bytecode 2^11, 14863 cycles
+trace dumped to <work>/traces/synthetic-4096 in 0.11 s: rows [4096, 36864, 45061, 24583, 4099, 4096], memory 2^18, bytecode 2^11, 118799 cycles

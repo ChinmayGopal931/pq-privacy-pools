@@ -1,0 +1,102 @@
+     Locking 1 package to highest Rust 1.99.1 compatible version
+      Adding const-oid v0.10.3
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.46
+   Compiling unicode-ident v1.0.24
+   Compiling libc v0.2.186
+   Compiling serde_core v1.0.228
+   Compiling serde v1.0.228
+   Compiling cfg-if v1.0.4
+   Compiling once_cell v1.21.4
+   Compiling tracing-core v0.1.36
+   Compiling syn v2.0.118
+   Compiling pin-project-lite v0.2.17
+   Compiling typenum v1.20.1
+   Compiling parallel v0.1.0 (<work>/leanvm-9d50c92a3/crates/parallel)
+   Compiling hybrid-array v0.4.14
+   Compiling cpufeatures v0.3.1
+   Compiling zerocopy v0.8.52
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling unicode-segmentation v1.13.3
+   Compiling const-oid v0.10.3
+   Compiling getrandom v0.3.4
+   Compiling convert_case v0.10.0
+   Compiling digest v0.11.3
+   Compiling keccak v0.2.2
+   Compiling zmij v1.0.23
+   Compiling paste v1.0.15
+   Compiling unicode-xid v0.2.6
+   Compiling serde_derive v1.0.228
+   Compiling tracing-attributes v0.1.31
+   Compiling tracing v0.1.44
+   Compiling derive_more-impl v2.1.1
+   Compiling sha3 v0.11.0
+   Compiling ruint-macro v1.2.1
+   Compiling primitives v0.1.0 (<work>/leanvm-9d50c92a3/crates/primitives)
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.11
+   Compiling itoa v1.0.18
+   Compiling foldhash v0.2.0
+   Compiling serde_json v1.0.151
+   Compiling smallvec v1.15.2
+   Compiling fiat_shamir v0.1.0 (<work>/leanvm-9d50c92a3/crates/fiat_shamir)
+   Compiling hashbrown v0.17.1
+   Compiling pcs v0.1.0 (<work>/leanvm-9d50c92a3/crates/pcs)
+   Compiling cc v1.4.4
+   Compiling derive_more v2.1.1
+   Compiling ruint v1.20.0
+   Compiling bytes v1.12.1
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_core v0.9.5
+   Compiling const-hex v1.19.1
+   Compiling regex-syntax v0.8.11
+   Compiling memchr v2.8.3
+   Compiling alloy-primitives v1.7.2
+   Compiling regex-automata v0.4.16
+   Compiling rand_chacha v0.9.0
+   Compiling tikv-jemalloc-sys v0.7.1+5.3.1-0-g81034ce1f1373e37dc865038e1bc8eeecf559ce8
+   Compiling flock v0.1.0 (<work>/leanvm-9d50c92a3/crates/flock)
+   Compiling hex v0.4.3
+   Compiling either v1.18.0
+   Compiling thiserror v2.0.18
+   Compiling log v0.4.33
+   Compiling lazy_static v1.5.0
+   Compiling utf8parse v0.2.2
+   Compiling sharded-slab v0.1.7
+   Compiling anstyle-parse v1.0.0
+   Compiling tracing-log v0.2.0
+   Compiling leanvm_core v0.1.0 (<work>/leanvm-9d50c92a3/crates/leanvm_core)
+   Compiling itertools v0.14.0
+   Compiling ethereum_serde_utils v0.8.1
+   Compiling matchers v0.2.0
+   Compiling rand v0.9.4
+   Compiling thiserror-impl v2.0.18
+   Compiling thread_local v1.1.10
+   Compiling colorchoice v1.0.5
+   Compiling nu-ansi-term v0.50.3
+   Compiling anstyle v1.0.14
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling anstyle-query v1.1.5
+   Compiling tracing-subscriber v0.3.23
+   Compiling anstream v1.0.0
+   Compiling ethereum_ssz v0.10.4
+   Compiling lean_compiler v0.1.0 (<work>/leanvm-9d50c92a3/crates/lean_compiler)
+   Compiling ansi_term v0.12.1
+   Compiling strsim v0.11.1
+   Compiling heck v0.5.0
+   Compiling clap_lex v1.1.0
+   Compiling clap_builder v4.6.0
+   Compiling clap_derive v4.6.1
+   Compiling tracing-forest v0.3.1
+   Compiling xmss v0.1.0 (<work>/leanvm-9d50c92a3/crates/xmss)
+   Compiling sphincs v0.1.0 (<work>/leanvm-9d50c92a3/crates/sphincs)
+   Compiling lean_da v0.1.0 (<work>/leanvm-9d50c92a3/crates/lean_da)
+   Compiling bincode v1.3.3
+   Compiling clap v4.6.1
+   Compiling rec_aggregation v0.1.0 (<work>/leanvm-9d50c92a3/crates/rec_aggregation)
+   Compiling pool-trace v0.1.0 (<work>/leanvm-9d50c92a3/bins/pool-trace)
+   Compiling tikv-jemallocator v0.7.0
+   Compiling bench v0.1.0 (<work>/leanvm-9d50c92a3/crates/bench)
+   Compiling leanvm-cli v0.1.0 (<work>/leanvm-9d50c92a3/bins/leanvm)
+    Finished `release` profile [optimized] target(s) in 1m 05s

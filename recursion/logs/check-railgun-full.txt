@@ -1,0 +1,17 @@
+CASE 2x2-d16/fixture-1 circuit=accept reference=accept program=accept AGREE rows=XOR=1976,MUL=1747,SET=518,DEREF=226,JUMP=69,SHA3=65 cycles=4601 memory_cells=5442
+CASE 2x2-d16/fixture-2 circuit=accept reference=accept program=accept AGREE rows=XOR=1976,MUL=1747,SET=518,DEREF=226,JUMP=69,SHA3=65 cycles=4601 memory_cells=5442
+CASE 2x2-d16/fixture-3 circuit=accept reference=accept program=accept AGREE rows=XOR=1976,MUL=1747,SET=518,DEREF=226,JUMP=69,SHA3=65 cycles=4601 memory_cells=5442
+CASE 2x2-d16/path-sibling circuit=reject reference=reject("an input's path does not reach the first input's root") program=reject AGREE fault="write-once conflict at cell 25: had 0:0:0, new 0:9b7da6f8119cd019:9346c15ba2aa7502 at pc 1322 (in main (line 117))"
+CASE 2x2-d16/nullifier-claimed circuit=reject reference=reject program=reject AGREE fault="write-once conflict at cell 3833: had 0:3d9aa9d3ba8aab7e:d890108c2dc11076, new 0:b42f9d107ce76d62:855f9abbefa52e81 at pc 3860 (in main (line 231))"
+CASE 2x2-d16/balance-plus-1 circuit=reject reference=reject("the input values and the output values have different sums") program=reject AGREE fault="write-once conflict at cell 25: had 0:0:0, new 0:0:1 at pc 3791 (in main (line 175))"
+CASE 2x2-d16/range-output-above-120-bits circuit=reject reference=reject program=reject AGREE fault="write-once conflict at cell 3833: had 0:3d9aa9d3ba8aab7e:d890108c2dc11076, new 0:179b68d50dced8b9:d4ab47414aacb70f at pc 3860 (in main (line 231))"
+CASE 2x2-d16/key-other-spending-key circuit=reject reference=reject("an input's path does not reach the first input's root") program=reject AGREE fault="write-once conflict at cell 25: had 0:0:0, new 0:82bb7fb74cc13c72:f2527d3d889fe0f4 at pc 1322 (in main (line 117))"
+CASE 1x2-d16/fixture-1 circuit=accept reference=accept program=accept AGREE rows=XOR=1219,MUL=1239,SET=336,DEREF=114,JUMP=35,SHA3=65 cycles=3008 memory_cells=3833
+CASE 1x2-d16/fixture-2 circuit=accept reference=accept program=accept AGREE rows=XOR=1219,MUL=1239,SET=336,DEREF=114,JUMP=35,SHA3=65 cycles=3008 memory_cells=3833
+CASE 1x2-d16/fixture-3 circuit=accept reference=accept program=accept AGREE rows=XOR=1219,MUL=1239,SET=336,DEREF=114,JUMP=35,SHA3=65 cycles=3008 memory_cells=3833
+CASE 1x2-d16/path-sibling circuit=reject reference=reject program=reject AGREE fault="write-once conflict at cell 2633: had 0:bd4b15cd7e3bc843:ef93c8d631e9e469, new 0:f0a0fd41033cb5f8:18d43f26b4aaabc6 at pc 2635 (in main (line 177))"
+CASE 1x2-d16/nullifier-claimed circuit=reject reference=reject program=reject AGREE fault="write-once conflict at cell 2633: had 0:f0a0fd41033cb5f8:18d43f26b4aaabc6, new 0:7a10ee25b9a959df:9445073abff6cef1 at pc 2635 (in main (line 177))"
+CASE 1x2-d16/balance-plus-1 circuit=reject reference=reject("the input values and the output values have different sums") program=reject AGREE fault="write-once conflict at cell 25: had 0:0:0, new 0:0:1 at pc 2555 (in main (line 129))"
+CASE 1x2-d16/range-output-above-120-bits circuit=reject reference=reject program=reject AGREE fault="write-once conflict at cell 2633: had 0:f0a0fd41033cb5f8:18d43f26b4aaabc6, new 0:c9a1f33fa1c514e9:e3339249a0e82285 at pc 2635 (in main (line 177))"
+CASE 1x2-d16/key-other-spending-key circuit=reject reference=reject program=reject AGREE fault="write-once conflict at cell 2633: had 0:91608f37ca23861e:d95b80a8f20efbb5, new 0:f0a0fd41033cb5f8:18d43f26b4aaabc6 at pc 2635 (in main (line 177))"
+SUMMARY cases=16 accepted=6 rejected=10 disagreements=0

@@ -1,0 +1,41 @@
+HOST page_bytes=16384 threads=4 date=2026-12-14T23:11:12Z min_free_kb=1700000
+START label=railgun-2x2-16:fixture1:full date=23:11:12 swap_pages=309860099,346182244 free_pages=28902 inactive_pages=352950 swap_used=13311.12M load_1min=23.00 disk_free_kb=5898496
+
+running 1 test
+trace <work>/traces/railgun-2x2-16-fixture-1: rows [1976, 1747, 518, 226, 69, 65], heights [11, 11, 10, 8, 7, 7], memory 2^16, bytecode 2^13; setup commitment F 21d5acc5af8d41b70e70b32b8cf05c780512bf18c945e5eeb06ad0d575f622ca (0.01 s)
+  first proof, table C1: 624384 words placed, committed as 2^20 words
+  first proof, table Setup: 196608 words placed, committed as 2^18 words
+  first proof, table C2: 2140227 words placed, committed as 2^22 words
+first proof: 0.116 s to its stream, 0.174 s with its three opening proofs; stream 8464 B, opening proofs [226936, 251992, 193368] B; verified in Rust in 0.007 s; 5 flipped proof bytes and 3 flipped public-input bytes refused; peak RSS 0.15 GB
+second proof's circuit: 2^24 positions, 14299680 used (85.2%), 120 selector pairs; the first proof's verifier makes 49 Keccak-256 calls and 107 Keccak-f permutations in it (the three claims' hashes included); compiled in 0.77 s
+== the contract on sample calldata (no second proof)
+calldata 577 B (5 zero, stream 544 B), calldata gas 9172; code 12370 B; 686 FIELD_MUL, 739 XOR, 6 hashes (880 B), 3 checks, memory 436 words
+execution: 27021; 7 claims declared, 4 encoded, 117 words written for them
+      8497  pi2: push formulas
+      4756  pi2: indicators (denominators)
+      3381  claims: written, hashed, checked declared in the frame
+      2893  pi2: identity and claims
+      2324  pi2: the row's cells (fold)
+      1208  pi2: the inversion
+       905  pi2: indicators (block vanishing polynomials)
+       832  pi2: digits
+       797  transcript (Keccak-256 chain)
+       771  calldata reads
+       508  pi2: public side (ports)
+       123  setup
+        26  entry: length, no value
+   deployment: 12363 B of code, 2508032 execution, 2701536 tx (EIP-7976 floor, no base)
+frame transaction (EIP-8141, EIP-7976 floor; sample calldata): standard 36193 / floor 36928; with the frame of PCS claims and pcs_gas: standard 51793 / floor 63328, paid 63328
+the contract returns the Rust verifier's 118 words on a sample stream
+second proof: setup commitment 1.45 s (once a circuit), proof 7.660 s, four opening proofs 8.150 s; stream 544 B, opening proofs [284888, 297640, 342488, 343288] B; openings verified in Rust in 0.087 s; peak RSS 4.70 GB
+contract: accepts the real calldata, 577 B (5 zero), execution 27021 gas; 1152 flipped calldata bits, a missing claim and 7 changed claims refused; frame of claims 225 B, 7 claims; the second proof verified in Rust in 152 microseconds
+leanPCS's draft pricing of that call, not a measurement: alone standard 36193 / floor 36928; with the frame and the claims' charge standard 51781 / floor 63328, paid 63328
+RESULT mode=full rows=1976,1747,518,226,69,65 heights=11,11,10,8,7,7 log_memory=16 log_bytecode=13 public_input=d890108c2dc110763d9aa9d3ba8aab7ebd652e575184a53e0f6dca70b3531367 pi1_stream_s=0.116 pi1_total_s=0.174 pi1_verify_ms=6.93 pi1_stream_bytes=8464 pi1_opening_bytes=226936,251992,193368 pi1_claim_vars=20,22,18 peak_rss_after_pi1=154025984 pi2_log_positions=24 pi2_positions_used=14299680 pi2_selector_pairs=120 pi2_keccak_calls=49 pi2_permutations=107 sample_calldata_bytes=577 sample_execution_gas=27021 contract_code_bytes=12370 claims_declared=7 peak_rss_after_circuit=834502656 pi2_setup_s=1.448 pi2_prove_s=7.660 pi2_open_s=8.150 pi2_verify_us=152 pi2_verify_openings_ms=87.18 pi2_stream_bytes=544 pi2_opening_bytes=284888,297640,342488,343288 calldata=577 calldata_zero_bytes=5 execution=27021 frame_bytes=225 claims=7 draft_model_alone=36928 draft_model_gas=63328 calldata_keccak=c3e13db5637ea0830e2481f75c431153125f8863a11adcb21a4d50aabbb1a33f peak_rss=4695769088
+test pool_recursion ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.27s
+
+DISK label=railgun-2x2-16:fixture1:full lowest_free_kb=2723544
+STDERR <jemalloc>: No THP support: thp:always
+TIME real_s=21.61 max_rss=4695769088 peak_footprint=11155563160
+END label=railgun-2x2-16:fixture1:full date=23:11:34 swap_pages=309895949,346411516 free_pages=566164 inactive_pages=55306 swap_used=16350.06M load_1min=27.78 disk_free_kb=2723652

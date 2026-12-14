@@ -1,0 +1,2028 @@
+{
+ "sources": {
+  "leanPCS": "leanEthereum/leanPCS 053995903ac65b735b85cfc891de23bec009efa4, unchanged, with one test file added (src/leanpcs/pool_recursion.rs)",
+  "leanVM": "leanEthereum/leanVM 9d50c92a34aabb4df6b0c4502f056e1f07b26bab, patched by leanPCS's own trace writer (dump_keccak/apply.sh), with one program added (src/leanvm/pool-trace)",
+  "dedicated_circuits": "../circuits (results.json), for the comparison and for the test cases' verdicts"
+ },
+ "host": {
+  "noted_by_hand": "Apple M1 Pro, 10 cores (8 performance), 16 GB, macOS (Darwin 25.6.0), Rust 1.99.1, release mode, RUSTFLAGS=-C target-cpu=native, December 14, 2026. Between 12 and 17 GB of swap was in use throughout, and the disk had between 2 and 7 GB free.",
+  "from_the_logs": [
+   {
+    "log": "leanpcs-real_end_to_end-128.default-allocator.txt",
+    "threads": 4,
+    "date": "2026-12-14T22:31:33Z"
+   },
+   {
+    "log": "leanpcs-real_end_to_end-128.txt",
+    "threads": 4,
+    "date": "2026-12-14T22:35:22Z"
+   },
+   {
+    "log": "leanpcs-real_gas.txt",
+    "threads": 4,
+    "date": "2026-12-14T23:20:46Z"
+   },
+   {
+    "log": "leanvm-native.txt",
+    "threads": 4,
+    "date": "2026-12-14T23:20:21Z"
+   },
+   {
+    "log": "leanvm-native.txt",
+    "threads": 4,
+    "date": "2026-12-14T23:20:22Z"
+   },
+   {
+    "log": "leanvm-native.txt",
+    "threads": 4,
+    "date": "2026-12-14T23:20:23Z"
+   },
+   {
+    "log": "privacy-pools-32-32.fixture1.circuit.txt",
+    "threads": 4,
+    "date": "2026-12-14T23:20:29Z"
+   },
+   {
+    "log": "privacy-pools-32-32.fixture1.full.first-run.txt",
+    "threads": 4,
+    "date": "2026-12-14T22:51:29Z"
+   },
+   {
+    "log": "privacy-pools-32-32.fixture2.full.txt",
+    "threads": 4,
+    "date": "2026-12-14T23:15:14Z"
+   },
+   {
+    "log": "railgun-1x2-16.fixture1.circuit.txt",
+    "threads": 4,
+    "date": "2026-12-14T23:20:34Z"
+   },
+   {
+    "log": "railgun-1x2-16.fixture1.full.txt",
+    "threads": 4,
+    "date": "2026-12-14T23:06:37Z"
+   },
+   {
+    "log": "railgun-2x2-16.fixture1.circuit.txt",
+    "threads": 4,
+    "date": "2026-12-14T23:20:32Z"
+   },
+   {
+    "log": "railgun-2x2-16.fixture1.full.txt",
+    "threads": 4,
+    "date": "2026-12-14T23:11:12Z"
+   },
+   {
+    "log": "synthetic-4096.circuit.txt",
+    "threads": 4,
+    "date": "2026-12-14T23:20:43Z"
+   },
+   {
+    "log": "synthetic-512.circuit.txt",
+    "threads": 4,
+    "date": "2026-12-14T23:20:41Z"
+   },
+   {
+    "log": "synthetic-65.circuit.txt",
+    "threads": 4,
+    "date": "2026-12-14T23:20:36Z"
+   },
+   {
+    "log": "synthetic-71.circuit.txt",
+    "threads": 4,
+    "date": "2026-12-14T23:20:38Z"
+   }
+  ]
+ },
+ "notes": [
+  "A run is clean when the system's swap-out counter did not move while it ran.",
+  "Every run that makes the second proof swapped out. Its times show that the proofs complete and verify. They are not a fair measure of speed.",
+  "Unless a run's label says default-allocator, the provers ran with _RJEM_MALLOC_CONF=dirty_decay_ms:0,muzzy_decay_ms:0: freed memory goes back to the system at once. leanPCS's own setting keeps it.",
+  "Gas is the contract's execution gas in leanPCS's modified EVM. draft_model_gas is leanPCS's draft pricing formula applied to that call, not a measurement.",
+  "Neither route's proofs are zero knowledge. Nothing here shows that anything is secure or post-quantum."
+ ],
+ "leanpcs_own_test_128_signatures": [
+  {
+   "log": "leanpcs-real_end_to_end-128.default-allocator.txt",
+   "label": "leanpcs:real_end_to_end:128:default-allocator",
+   "date": "2026-12-14T22:31:33Z",
+   "threads": 4,
+   "completed": false,
+   "stopped_by_the_disk_guard": true,
+   "swap_out_mb": 7317.1,
+   "swap_in_mb": 1797.1,
+   "clean": false,
+   "swap_in_use_before_mb": 12015.44,
+   "swap_in_use_after_mb": 16476.19,
+   "load_1min_before": 13.4,
+   "disk_free_before_mb": 6744,
+   "disk_free_lowest_mb": 2464,
+   "disk_free_after_mb": 1574,
+   "process_wall_s": 40.86,
+   "peak_resident_bytes": 3690233856,
+   "peak_footprint_bytes": 9843007096,
+   "circuit_compiled_checked_s": 1.6,
+   "setup_commitment_s": 1.9,
+   "test_passed": false
+  },
+  {
+   "log": "leanpcs-real_end_to_end-128.txt",
+   "label": "leanpcs:real_end_to_end:128",
+   "date": "2026-12-14T22:35:22Z",
+   "threads": 4,
+   "completed": true,
+   "stopped_by_the_disk_guard": false,
+   "swap_out_mb": 4508.7,
+   "swap_in_mb": 469.4,
+   "clean": false,
+   "swap_in_use_before_mb": 12300.38,
+   "swap_in_use_after_mb": 16140.19,
+   "load_1min_before": 10.1,
+   "disk_free_before_mb": 6737,
+   "disk_free_lowest_mb": 3416,
+   "disk_free_after_mb": 2607,
+   "process_wall_s": 20.07,
+   "peak_resident_bytes": 6759825408,
+   "peak_footprint_bytes": 11435959128,
+   "bench_line": {
+    "calldata": 577,
+    "piop": 40396,
+    "claims": 7,
+    "total": 63328
+   },
+   "circuit_compiled_checked_s": 1.5,
+   "setup_commitment_s": 1.5,
+   "second_proof_s": 6.6,
+   "second_proof_openings_s": 8.5,
+   "peak_resident_gb_as_the_test_prints_it": 6.76,
+   "calldata_bytes": 577,
+   "execution_gas": 31212,
+   "frame_bytes": 225,
+   "claims": 7,
+   "draft_model_gas": 63328,
+   "calldata_bytes_flipped_and_rejected": 576,
+   "second_proof_opening_bytes": [
+    285720,
+    296328,
+    342040,
+    343992
+   ],
+   "pi2_stream_keccak_first_bytes": "25661e9e",
+   "pi2_openings_keccak_first_bytes": "34d03681",
+   "test_passed": true
+  }
+ ],
+ "leanpcs_own_gas_test": [
+  {
+   "log": "leanpcs-real_gas.txt",
+   "first_proof": "128 signatures",
+   "log_positions": 24,
+   "selector_pairs": 176,
+   "contract_code_bytes": 14328,
+   "execution_gas_on_sample_calldata": 31212
+  },
+  {
+   "log": "leanpcs-real_gas.txt",
+   "first_proof": "400 signatures",
+   "log_positions": 24,
+   "selector_pairs": 232,
+   "contract_code_bytes": 16287,
+   "execution_gas_on_sample_calldata": 35452
+  }
+ ],
+ "program_checks": [
+  {
+   "log": "check-privacy-pools-small.txt",
+   "cases": 67,
+   "accepted": 13,
+   "rejected": 54,
+   "disagreements": 0
+  },
+  {
+   "log": "check-privacy-pools-full.txt",
+   "cases": 9,
+   "accepted": 3,
+   "rejected": 6,
+   "disagreements": 0
+  },
+  {
+   "log": "check-railgun-small.txt",
+   "cases": 66,
+   "accepted": 6,
+   "rejected": 60,
+   "disagreements": 0
+  },
+  {
+   "log": "check-railgun-full.txt",
+   "cases": 16,
+   "accepted": 6,
+   "rejected": 10,
+   "disagreements": 0
+  }
+ ],
+ "bad_advice_checks": [
+  {
+   "log": "check-bad-advice.txt",
+   "case": "d32/fixture-1",
+   "tried": 12,
+   "refused": 12
+  },
+  {
+   "log": "check-bad-advice.txt",
+   "case": "d5/honest-11-10-2-0",
+   "tried": 12,
+   "refused": 12
+  },
+  {
+   "log": "check-bad-advice.txt",
+   "case": "2x2-d16/fixture-1",
+   "tried": 7,
+   "refused": 7
+  },
+  {
+   "log": "check-bad-advice.txt",
+   "case": "1x2-d16/fixture-1",
+   "tried": 7,
+   "refused": 7
+  }
+ ],
+ "checks_removed_one_at_a_time": [
+  {
+   "check_removed": "privacy-pools: the declared state depth is at most the maximum",
+   "noticed": true,
+   "cases_where_the_program_then_disagrees_with_the_circuit": 3,
+   "bad_advice_then_accepted": 0
+  },
+  {
+   "check_removed": "privacy-pools: the declared association-set depth is at most the maximum",
+   "noticed": true,
+   "cases_where_the_program_then_disagrees_with_the_circuit": 2,
+   "bad_advice_then_accepted": 0
+  },
+  {
+   "check_removed": "privacy-pools: the new nullifier differs from the existing one",
+   "noticed": true,
+   "cases_where_the_program_then_disagrees_with_the_circuit": 3,
+   "bad_advice_then_accepted": 0
+  },
+  {
+   "check_removed": "privacy-pools: a level keeps its node where the sibling is zero",
+   "noticed": true,
+   "cases_where_the_program_then_disagrees_with_the_circuit": 9,
+   "bad_advice_then_accepted": 0
+  },
+  {
+   "check_removed": "privacy-pools: a value is the integer its 128 bits spell",
+   "noticed": false,
+   "cases_where_the_program_then_disagrees_with_the_circuit": 0,
+   "bad_advice_then_accepted": 0,
+   "why_not_noticed": "leanVM's interpreter computes these bits from the value itself, so the tests cannot give bits that disagree with it; a value outside 128 bits is still refused, by the hash instruction"
+  },
+  {
+   "check_removed": "privacy-pools: the nonzero flag of a sibling cell is 1 when the cell is not zero",
+   "noticed": true,
+   "cases_where_the_program_then_disagrees_with_the_circuit": 0,
+   "bad_advice_then_accepted": 2
+  },
+  {
+   "check_removed": "privacy-pools: the nonzero flag of a sibling cell is 0 or 1",
+   "noticed": false,
+   "cases_where_the_program_then_disagrees_with_the_circuit": 0,
+   "bad_advice_then_accepted": 0,
+   "why_not_noticed": "redundant: the check that the flag is 1 for a nonzero cell already forces it to 0 or 1"
+  },
+  {
+   "check_removed": "privacy-pools: a bit of the leaf index is 0 or 1",
+   "noticed": true,
+   "cases_where_the_program_then_disagrees_with_the_circuit": 0,
+   "bad_advice_then_accepted": 1
+  },
+  {
+   "check_removed": "privacy-pools: the first two lanes of the context are 64 bits",
+   "noticed": false,
+   "cases_where_the_program_then_disagrees_with_the_circuit": 0,
+   "bad_advice_then_accepted": 0,
+   "why_not_noticed": "the bad advice still reaches another y than the public input; a test would need the y of the depth the bad lane smuggles in"
+  },
+  {
+   "check_removed": "railgun: the input values and the output values have the same sum",
+   "noticed": true,
+   "cases_where_the_program_then_disagrees_with_the_circuit": 11,
+   "bad_advice_then_accepted": 0
+  },
+  {
+   "check_removed": "railgun: the second input's path reaches the first input's root",
+   "noticed": true,
+   "cases_where_the_program_then_disagrees_with_the_circuit": 11,
+   "bad_advice_then_accepted": 0
+  },
+  {
+   "check_removed": "railgun: the high half of an input value is zero",
+   "noticed": true,
+   "cases_where_the_program_then_disagrees_with_the_circuit": 1,
+   "bad_advice_then_accepted": 0
+  },
+  {
+   "check_removed": "railgun: an output value is below 2^120",
+   "noticed": false,
+   "cases_where_the_program_then_disagrees_with_the_circuit": 0,
+   "bad_advice_then_accepted": 0,
+   "why_not_noticed": "the test cases give the program an output's low 120 bits, as the circuit takes them, and the bad advice with bit 120 set then fails the balance"
+  }
+ ],
+ "statements": {
+  "privacy-pools-32-32": {
+   "what": "Privacy Pools withdrawal, state depth 32 and association-set depth 32",
+   "program": {
+    "file": "src/leanvm/programs/privacy_pools_32_32.py",
+    "instructions_by_table": {
+     "XOR": 2030,
+     "MUL": 1798,
+     "SET": 1186,
+     "DEREF": 1174,
+     "JUMP": 141,
+     "SHA3": 71
+    },
+    "instructions": 6400,
+    "memory_cells": 7324,
+    "permutations_of_the_statement": 71,
+    "permutations_added_to_reach_65_hash_rows": 0
+   },
+   "first_proof": {
+    "table_heights": [
+     11,
+     11,
+     11,
+     11,
+     8,
+     7
+    ],
+    "log_memory": 16,
+    "log_bytecode": 13,
+    "stream_bytes": 8464,
+    "opening_proof_bytes": [
+     225912,
+     250296,
+     193912
+    ],
+    "claims_variables": [
+     20,
+     22,
+     18
+    ],
+    "runs_without_swap_out_in_light_modes": 1,
+    "median_over_those_runs": {
+     "runs": 1,
+     "pi1_stream_s": 0.115,
+     "pi1_total_s": 0.173,
+     "pi1_verify_ms": 7.12
+    }
+   },
+   "second_proof_circuit": {
+    "log_positions": 24,
+    "positions_used": 14300832,
+    "fill": 0.8524,
+    "selector_pairs": 120,
+    "keccak_256_calls_of_the_first_proofs_verifier": 49,
+    "keccak_f_permutations_in_the_circuit": 107,
+    "contract_code_bytes": 12370,
+    "execution_gas_on_sample_calldata": 27021,
+    "checked_on_the_first_proof_in": [
+     "privacy-pools-32-32.fixture1.circuit.txt",
+     "privacy-pools-32-32.fixture1.full.first-run.txt",
+     "privacy-pools-32-32.fixture2.full.txt"
+    ]
+   },
+   "whole_route": {
+    "runs_total": 2,
+    "runs_completed": 2,
+    "runs_without_swap_out": 0,
+    "median_over_clean_runs": null,
+    "median_over_all_runs_including_swapped": {
+     "runs": 2,
+     "pi1_total_s": 0.1835,
+     "pi2_prove_s": 7.6505,
+     "pi2_open_s": 10.565000000000001,
+     "prove_s": 18.399,
+     "pi2_setup_s": 1.5179999999999998,
+     "peak_resident_bytes": 4350894080.0,
+     "peak_footprint_bytes": 11155907236.0
+    },
+    "runs": [
+     {
+      "log": "privacy-pools-32-32.fixture1.full.first-run.txt",
+      "label": "privacy-pools-32-32:fixture1:full",
+      "date": "2026-12-14T22:51:29Z",
+      "threads": 4,
+      "completed": true,
+      "stopped_by_the_disk_guard": false,
+      "swap_out_mb": 5538.3,
+      "swap_in_mb": 1119.2,
+      "clean": false,
+      "swap_in_use_before_mb": 12753.12,
+      "swap_in_use_after_mb": 16976.38,
+      "load_1min_before": 10.02,
+      "disk_free_before_mb": 5609,
+      "disk_free_lowest_mb": 2506,
+      "disk_free_after_mb": 2506,
+      "process_wall_s": 23.06,
+      "peak_resident_bytes": 4195713024,
+      "peak_footprint_bytes": 11155972760,
+      "pi1_total_s": 0.167,
+      "pi2_setup_s": 1.503,
+      "pi2_prove_s": 7.325,
+      "pi2_open_s": 11.593,
+      "pi2_verify_us": "below 50 (the log gives 0.0000 s)",
+      "pi2_verify_openings_ms": 15.7,
+      "prove_s": 19.085
+     },
+     {
+      "log": "privacy-pools-32-32.fixture2.full.txt",
+      "label": "privacy-pools-32-32:fixture2:full",
+      "date": "2026-12-14T23:15:14Z",
+      "threads": 4,
+      "completed": true,
+      "stopped_by_the_disk_guard": false,
+      "swap_out_mb": 4959.5,
+      "swap_in_mb": 1329.1,
+      "clean": false,
+      "swap_in_use_before_mb": 13502.75,
+      "swap_in_use_after_mb": 16956.56,
+      "load_1min_before": 15.36,
+      "disk_free_before_mb": 5751,
+      "disk_free_lowest_mb": 2496,
+      "disk_free_after_mb": 1603,
+      "process_wall_s": 23.7,
+      "peak_resident_bytes": 4506075136,
+      "peak_footprint_bytes": 11155841712,
+      "pi1_total_s": 0.2,
+      "pi2_setup_s": 1.533,
+      "pi2_prove_s": 7.976,
+      "pi2_open_s": 9.537,
+      "pi2_verify_us": 56,
+      "pi2_verify_openings_ms": 20.83,
+      "prove_s": 17.713
+     }
+    ]
+   },
+   "contract_check": {
+    "calldata_bytes": 577,
+    "calldata_zero_bytes": [
+     2,
+     4
+    ],
+    "claims": 7,
+    "claims_frame_bytes": 225,
+    "execution_gas": 27021,
+    "draft_model_gas": 63328,
+    "first_proof_opening_proof_bytes": [
+     225912,
+     250296,
+     193912
+    ],
+    "second_proof_opening_proof_bytes": [
+     283928,
+     296072,
+     342392,
+     343288
+    ],
+    "proof_data_bytes": 1935800
+   },
+   "dedicated_circuit_for_comparison": {
+    "from": "../circuits/results.json, cases.privacy-pools:32:32",
+    "keccak_permutations": 71,
+    "rows": 8152857,
+    "log_table_rows": 23,
+    "outside_prototype_parameters": true,
+    "runs_total": 3,
+    "runs_without_swap_out": 0,
+    "median_over_clean_runs": null,
+    "median_over_all_runs_including_swapped": {
+     "runs": 3,
+     "witness_s": 0.04294775,
+     "reduction_s": 14.094805125,
+     "openings_s": 9.04922325,
+     "prove_s": 22.726214917,
+     "peak_rss_bytes": 6379945984,
+     "os_peak_footprint_bytes": 12489696544,
+     "rust_verify_reduction_s": 4.4667e-05,
+     "rust_verify_openings_s": 0.02701425,
+     "proof_data_bytes": 947160
+    },
+    "contract_check": {
+     "calldata_bytes": 273,
+     "claims": 3,
+     "claims_frame_bytes": 97,
+     "execution_gas": 16013,
+     "draft_model_gas": 31680,
+     "public_signal_bytes_not_sent_in_this_test": 257
+    }
+   }
+  },
+  "railgun-2x2-16": {
+   "what": "RAILGUN transfer, 2 inputs x 2 outputs, depth 16",
+   "program": {
+    "file": "src/leanvm/programs/railgun_2_2_16.py",
+    "instructions_by_table": {
+     "XOR": 1976,
+     "MUL": 1747,
+     "SET": 518,
+     "DEREF": 226,
+     "JUMP": 69,
+     "SHA3": 65
+    },
+    "instructions": 4601,
+    "memory_cells": 5442,
+    "permutations_of_the_statement": 44,
+    "permutations_added_to_reach_65_hash_rows": 21
+   },
+   "first_proof": {
+    "table_heights": [
+     11,
+     11,
+     10,
+     8,
+     7,
+     7
+    ],
+    "log_memory": 16,
+    "log_bytecode": 13,
+    "stream_bytes": 8464,
+    "opening_proof_bytes": [
+     226936,
+     251992,
+     193368
+    ],
+    "claims_variables": [
+     20,
+     22,
+     18
+    ],
+    "runs_without_swap_out_in_light_modes": 1,
+    "median_over_those_runs": {
+     "runs": 1,
+     "pi1_stream_s": 0.106,
+     "pi1_total_s": 0.162,
+     "pi1_verify_ms": 7.05
+    }
+   },
+   "second_proof_circuit": {
+    "log_positions": 24,
+    "positions_used": 14299680,
+    "fill": 0.8523,
+    "selector_pairs": 120,
+    "keccak_256_calls_of_the_first_proofs_verifier": 49,
+    "keccak_f_permutations_in_the_circuit": 107,
+    "contract_code_bytes": 12370,
+    "execution_gas_on_sample_calldata": 27021,
+    "checked_on_the_first_proof_in": [
+     "railgun-2x2-16.fixture1.circuit.txt",
+     "railgun-2x2-16.fixture1.full.txt"
+    ]
+   },
+   "whole_route": {
+    "runs_total": 1,
+    "runs_completed": 1,
+    "runs_without_swap_out": 0,
+    "median_over_clean_runs": null,
+    "median_over_all_runs_including_swapped": {
+     "runs": 1,
+     "pi1_total_s": 0.174,
+     "pi2_prove_s": 7.66,
+     "pi2_open_s": 8.15,
+     "prove_s": 15.984,
+     "pi2_setup_s": 1.448,
+     "peak_resident_bytes": 4695769088,
+     "peak_footprint_bytes": 11155563160
+    },
+    "runs": [
+     {
+      "log": "railgun-2x2-16.fixture1.full.txt",
+      "label": "railgun-2x2-16:fixture1:full",
+      "date": "2026-12-14T23:11:12Z",
+      "threads": 4,
+      "completed": true,
+      "stopped_by_the_disk_guard": false,
+      "swap_out_mb": 3756.4,
+      "swap_in_mb": 587.4,
+      "clean": false,
+      "swap_in_use_before_mb": 13311.12,
+      "swap_in_use_after_mb": 16350.06,
+      "load_1min_before": 23.0,
+      "disk_free_before_mb": 5760,
+      "disk_free_lowest_mb": 2660,
+      "disk_free_after_mb": 2660,
+      "process_wall_s": 21.61,
+      "peak_resident_bytes": 4695769088,
+      "peak_footprint_bytes": 11155563160,
+      "pi1_total_s": 0.174,
+      "pi2_setup_s": 1.448,
+      "pi2_prove_s": 7.66,
+      "pi2_open_s": 8.15,
+      "pi2_verify_us": 152,
+      "pi2_verify_openings_ms": 87.18,
+      "prove_s": 15.984
+     }
+    ]
+   },
+   "contract_check": {
+    "calldata_bytes": 577,
+    "calldata_zero_bytes": [
+     5
+    ],
+    "claims": 7,
+    "claims_frame_bytes": 225,
+    "execution_gas": 27021,
+    "draft_model_gas": 63328,
+    "first_proof_opening_proof_bytes": [
+     226936,
+     251992,
+     193368
+    ],
+    "second_proof_opening_proof_bytes": [
+     284888,
+     297640,
+     342488,
+     343288
+    ],
+    "proof_data_bytes": 1940600
+   },
+   "dedicated_circuit_for_comparison": {
+    "from": "../circuits/results.json, cases.railgun:2:2:16",
+    "keccak_permutations": 44,
+    "rows": 5019556,
+    "log_table_rows": 23,
+    "outside_prototype_parameters": true,
+    "runs_total": 3,
+    "runs_without_swap_out": 0,
+    "median_over_clean_runs": null,
+    "median_over_all_runs_including_swapped": {
+     "runs": 3,
+     "witness_s": 0.046348291,
+     "reduction_s": 17.085920958,
+     "openings_s": 9.095237666,
+     "prove_s": 25.157699458,
+     "peak_rss_bytes": 5654593536,
+     "os_peak_footprint_bytes": 12483765584,
+     "rust_verify_reduction_s": 4.3084e-05,
+     "rust_verify_openings_s": 0.015241125,
+     "proof_data_bytes": 949144
+    },
+    "contract_check": {
+     "calldata_bytes": 273,
+     "claims": 3,
+     "claims_frame_bytes": 97,
+     "execution_gas": 16013,
+     "draft_model_gas": 31680,
+     "public_signal_bytes_not_sent_in_this_test": 193
+    }
+   }
+  },
+  "railgun-1x2-16": {
+   "what": "RAILGUN transfer, 1 input x 2 outputs, depth 16",
+   "program": {
+    "file": "src/leanvm/programs/railgun_1_2_16.py",
+    "instructions_by_table": {
+     "XOR": 1219,
+     "MUL": 1239,
+     "SET": 336,
+     "DEREF": 114,
+     "JUMP": 35,
+     "SHA3": 65
+    },
+    "instructions": 3008,
+    "memory_cells": 3833,
+    "permutations_of_the_statement": 25,
+    "permutations_added_to_reach_65_hash_rows": 40
+   },
+   "first_proof": {
+    "table_heights": [
+     11,
+     11,
+     9,
+     7,
+     6,
+     7
+    ],
+    "log_memory": 16,
+    "log_bytecode": 13,
+    "stream_bytes": 8464,
+    "opening_proof_bytes": [
+     229080,
+     251384,
+     195224
+    ],
+    "claims_variables": [
+     20,
+     22,
+     18
+    ],
+    "runs_without_swap_out_in_light_modes": 1,
+    "median_over_those_runs": {
+     "runs": 1,
+     "pi1_stream_s": 0.117,
+     "pi1_total_s": 0.177,
+     "pi1_verify_ms": 6.78
+    }
+   },
+   "second_proof_circuit": {
+    "log_positions": 24,
+    "positions_used": 14300144,
+    "fill": 0.8524,
+    "selector_pairs": 120,
+    "keccak_256_calls_of_the_first_proofs_verifier": 49,
+    "keccak_f_permutations_in_the_circuit": 107,
+    "contract_code_bytes": 12370,
+    "execution_gas_on_sample_calldata": 27021,
+    "checked_on_the_first_proof_in": [
+     "railgun-1x2-16.fixture1.circuit.txt",
+     "railgun-1x2-16.fixture1.full.txt"
+    ]
+   },
+   "whole_route": {
+    "runs_total": 1,
+    "runs_completed": 1,
+    "runs_without_swap_out": 0,
+    "median_over_clean_runs": null,
+    "median_over_all_runs_including_swapped": {
+     "runs": 1,
+     "pi1_total_s": 0.181,
+     "pi2_prove_s": 8.925,
+     "pi2_open_s": 11.815,
+     "prove_s": 20.921,
+     "pi2_setup_s": 1.871,
+     "peak_resident_bytes": 3139026944,
+     "peak_footprint_bytes": 11155628672
+    },
+    "runs": [
+     {
+      "log": "railgun-1x2-16.fixture1.full.txt",
+      "label": "railgun-1x2-16:fixture1:full",
+      "date": "2026-12-14T23:06:37Z",
+      "threads": 4,
+      "completed": true,
+      "stopped_by_the_disk_guard": false,
+      "swap_out_mb": 5985.0,
+      "swap_in_mb": 1249.6,
+      "clean": false,
+      "swap_in_use_before_mb": 12534.94,
+      "swap_in_use_after_mb": 17054.75,
+      "load_1min_before": 25.23,
+      "disk_free_before_mb": 6499,
+      "disk_free_lowest_mb": 2196,
+      "disk_free_after_mb": 1319,
+      "process_wall_s": 28.77,
+      "peak_resident_bytes": 3139026944,
+      "peak_footprint_bytes": 11155628672,
+      "pi1_total_s": 0.181,
+      "pi2_setup_s": 1.871,
+      "pi2_prove_s": 8.925,
+      "pi2_open_s": 11.815,
+      "pi2_verify_us": 143,
+      "pi2_verify_openings_ms": 20.11,
+      "prove_s": 20.921
+     }
+    ]
+   },
+   "contract_check": {
+    "calldata_bytes": 577,
+    "calldata_zero_bytes": [
+     7
+    ],
+    "claims": 7,
+    "claims_frame_bytes": 225,
+    "execution_gas": 27021,
+    "draft_model_gas": 63328,
+    "first_proof_opening_proof_bytes": [
+     229080,
+     251384,
+     195224
+    ],
+    "second_proof_opening_proof_bytes": [
+     284280,
+     295368,
+     341368,
+     343960
+    ],
+    "proof_data_bytes": 1940664
+   },
+   "dedicated_circuit_for_comparison": {
+    "from": "../circuits/results.json, cases.railgun:1:2:16",
+    "keccak_permutations": 25,
+    "rows": 2851447,
+    "log_table_rows": 22,
+    "outside_prototype_parameters": false,
+    "runs_total": 6,
+    "runs_without_swap_out": 4,
+    "median_over_clean_runs": {
+     "runs": 4,
+     "witness_s": 0.0201747085,
+     "reduction_s": 3.4085524585,
+     "openings_s": 2.003594875,
+     "prove_s": 5.4781967715,
+     "peak_rss_bytes": 4658872320.0,
+     "os_peak_footprint_bytes": 6286881784.0,
+     "rust_verify_reduction_s": 3.1708499999999996e-05,
+     "rust_verify_openings_s": 0.0083094795,
+     "proof_data_bytes": 912648.0
+    },
+    "median_over_all_runs_including_swapped": {
+     "runs": 6,
+     "witness_s": 0.020655083499999997,
+     "reduction_s": 3.624590479,
+     "openings_s": 2.2560109585,
+     "prove_s": 5.901256521,
+     "peak_rss_bytes": 4444725248.0,
+     "os_peak_footprint_bytes": 6286881784.0,
+     "rust_verify_reduction_s": 3.175e-05,
+     "rust_verify_openings_s": 0.008435271,
+     "proof_data_bytes": 913128.0
+    },
+    "contract_check": {
+     "calldata_bytes": 273,
+     "claims": 3,
+     "claims_frame_bytes": 97,
+     "execution_gas": 15753,
+     "draft_model_gas": 31680,
+     "public_signal_bytes_not_sent_in_this_test": 161
+    }
+   }
+  }
+ },
+ "synthetic_hash_chains": [
+  {
+   "hash_instructions": 65,
+   "log": "synthetic-65.circuit.txt",
+   "clean": true,
+   "instructions_by_table": {
+    "XOR": 65,
+    "MUL": 585,
+    "SET": 720,
+    "DEREF": 397,
+    "JUMP": 68,
+    "SHA3": 65
+   },
+   "table_heights": [
+    7,
+    10,
+    10,
+    9,
+    7,
+    7
+   ],
+   "log_memory": 16,
+   "first_proof_to_its_stream_s": 0.102,
+   "first_proof_with_openings_s": 0.153,
+   "first_proof_stream_bytes": 8320,
+   "first_proof_opening_proof_bytes": [
+    228344,
+    239432,
+    182248
+   ],
+   "peak_resident_bytes_after_first_proof": 124272640,
+   "second_proof_log_positions": 24,
+   "second_proof_positions_used": 14161952,
+   "selector_pairs": 119,
+   "keccak_f_permutations_in_the_circuit": 106,
+   "execution_gas_on_sample_calldata": 26946,
+   "contract_code_bytes": 12335
+  },
+  {
+   "hash_instructions": 71,
+   "log": "synthetic-71.circuit.txt",
+   "clean": true,
+   "instructions_by_table": {
+    "XOR": 71,
+    "MUL": 639,
+    "SET": 786,
+    "DEREF": 433,
+    "JUMP": 74,
+    "SHA3": 71
+   },
+   "table_heights": [
+    7,
+    10,
+    10,
+    9,
+    7,
+    7
+   ],
+   "log_memory": 16,
+   "first_proof_to_its_stream_s": 0.097,
+   "first_proof_with_openings_s": 0.14,
+   "first_proof_stream_bytes": 8320,
+   "first_proof_opening_proof_bytes": [
+    226200,
+    238504,
+    180264
+   ],
+   "peak_resident_bytes_after_first_proof": 124370944,
+   "second_proof_log_positions": 24,
+   "second_proof_positions_used": 14161952,
+   "selector_pairs": 119,
+   "keccak_f_permutations_in_the_circuit": 106,
+   "execution_gas_on_sample_calldata": 26946,
+   "contract_code_bytes": 12335
+  },
+  {
+   "hash_instructions": 512,
+   "log": "synthetic-512.circuit.txt",
+   "clean": true,
+   "instructions_by_table": {
+    "XOR": 512,
+    "MUL": 4608,
+    "SET": 5637,
+    "DEREF": 3079,
+    "JUMP": 515,
+    "SHA3": 512
+   },
+   "table_heights": [
+    9,
+    13,
+    13,
+    12,
+    10,
+    9
+   ],
+   "log_memory": 16,
+   "first_proof_to_its_stream_s": 0.145,
+   "first_proof_with_openings_s": 0.212,
+   "first_proof_stream_bytes": 8560,
+   "first_proof_opening_proof_bytes": [
+    240552,
+    251544,
+    182376
+   ],
+   "peak_resident_bytes_after_first_proof": 175030272,
+   "second_proof_log_positions": 24,
+   "second_proof_positions_used": 14560640,
+   "selector_pairs": 131,
+   "keccak_f_permutations_in_the_circuit": 109,
+   "execution_gas_on_sample_calldata": 27840,
+   "contract_code_bytes": 12754
+  },
+  {
+   "hash_instructions": 4096,
+   "log": "synthetic-4096.circuit.txt",
+   "clean": true,
+   "instructions_by_table": {
+    "XOR": 4096,
+    "MUL": 36864,
+    "SET": 45061,
+    "DEREF": 24583,
+    "JUMP": 4099,
+    "SHA3": 4096
+   },
+   "table_heights": [
+    12,
+    16,
+    16,
+    15,
+    13,
+    12
+   ],
+   "log_memory": 18,
+   "first_proof_to_its_stream_s": 0.642,
+   "first_proof_with_openings_s": 0.858,
+   "first_proof_stream_bytes": 8896,
+   "first_proof_opening_proof_bytes": [
+    284696,
+    284408,
+    205608
+   ],
+   "peak_resident_bytes_after_first_proof": 901595136,
+   "second_proof_log_positions": 24,
+   "second_proof_positions_used": 15225232,
+   "selector_pairs": 130,
+   "keccak_f_permutations_in_the_circuit": 114,
+   "execution_gas_on_sample_calldata": 27766,
+   "contract_code_bytes": 12720
+  }
+ ],
+ "leanvm_own_prover": [
+  {
+   "log": "leanvm-native.txt",
+   "clean": true,
+   "peak_footprint_bytes": 84001224,
+   "case": "d32/fixture-1",
+   "rows": "XOR=2030,MUL=1798,SET=1186,DEREF=1174,JUMP=141,SHA3=71",
+   "cycles_with_fill": 8576,
+   "log_memory": 16,
+   "memory_cells": 7899,
+   "bytecode": 4114,
+   "committed_words": 452608,
+   "prove_s": 0.031,
+   "verify_s": 0.0047
+  },
+  {
+   "log": "leanvm-native.txt",
+   "clean": true,
+   "peak_footprint_bytes": 83542472,
+   "case": "2x2-d16/fixture-1",
+   "rows": "XOR=1976,MUL=1747,SET=518,DEREF=226,JUMP=69,SHA3=65",
+   "cycles_with_fill": 5632,
+   "log_memory": 16,
+   "memory_cells": 5994,
+   "bytecode": 5466,
+   "committed_words": 415744,
+   "prove_s": 0.03,
+   "verify_s": 0.0049
+  },
+  {
+   "log": "leanvm-native.txt",
+   "clean": true,
+   "peak_footprint_bytes": 80298416,
+   "case": "1x2-d16/fixture-1",
+   "rows": "XOR=1219,MUL=1239,SET=336,DEREF=114,JUMP=35,SHA3=65",
+   "cycles_with_fill": 4992,
+   "log_memory": 16,
+   "memory_cells": 4431,
+   "bytecode": 4241,
+   "committed_words": 409728,
+   "prove_s": 0.035,
+   "verify_s": 0.0049
+  }
+ ],
+ "runs": [
+  {
+   "log": "leanpcs-real_end_to_end-128.default-allocator.txt",
+   "label": "leanpcs:real_end_to_end:128:default-allocator",
+   "date": "2026-12-14T22:31:33Z",
+   "threads": 4,
+   "completed": false,
+   "stopped_by_the_disk_guard": true,
+   "swap_out_mb": 7317.1,
+   "swap_in_mb": 1797.1,
+   "clean": false,
+   "swap_in_use_before_mb": 12015.44,
+   "swap_in_use_after_mb": 16476.19,
+   "load_1min_before": 13.4,
+   "disk_free_before_mb": 6744,
+   "disk_free_lowest_mb": 2464,
+   "disk_free_after_mb": 1574,
+   "process_wall_s": 40.86,
+   "peak_resident_bytes": 3690233856,
+   "peak_footprint_bytes": 9843007096
+  },
+  {
+   "log": "leanpcs-real_end_to_end-128.txt",
+   "label": "leanpcs:real_end_to_end:128",
+   "date": "2026-12-14T22:35:22Z",
+   "threads": 4,
+   "completed": true,
+   "stopped_by_the_disk_guard": false,
+   "swap_out_mb": 4508.7,
+   "swap_in_mb": 469.4,
+   "clean": false,
+   "swap_in_use_before_mb": 12300.38,
+   "swap_in_use_after_mb": 16140.19,
+   "load_1min_before": 10.1,
+   "disk_free_before_mb": 6737,
+   "disk_free_lowest_mb": 3416,
+   "disk_free_after_mb": 2607,
+   "process_wall_s": 20.07,
+   "peak_resident_bytes": 6759825408,
+   "peak_footprint_bytes": 11435959128,
+   "bench_line": {
+    "calldata": 577,
+    "piop": 40396,
+    "claims": 7,
+    "total": 63328
+   }
+  },
+  {
+   "log": "leanpcs-real_gas.txt",
+   "label": "leanpcs:real_gas",
+   "date": "2026-12-14T23:20:46Z",
+   "threads": 4,
+   "completed": true,
+   "stopped_by_the_disk_guard": false,
+   "swap_out_mb": 0.0,
+   "swap_in_mb": 1.7,
+   "clean": true,
+   "swap_in_use_before_mb": 13330.0,
+   "swap_in_use_after_mb": 13330.0,
+   "load_1min_before": 26.04,
+   "disk_free_before_mb": 5485,
+   "disk_free_lowest_mb": 5485,
+   "disk_free_after_mb": 5485,
+   "process_wall_s": 3.72,
+   "peak_resident_bytes": 895729664,
+   "peak_footprint_bytes": 893961416
+  },
+  {
+   "log": "leanvm-native.txt",
+   "label": "native:d32/fixture-1",
+   "date": "2026-12-14T23:20:21Z",
+   "threads": 4,
+   "completed": true,
+   "stopped_by_the_disk_guard": false,
+   "swap_out_mb": 0.0,
+   "swap_in_mb": 0.0,
+   "clean": true,
+   "swap_in_use_before_mb": 13346.0,
+   "swap_in_use_after_mb": 13346.0,
+   "load_1min_before": 29.15,
+   "disk_free_before_mb": 5621,
+   "disk_free_lowest_mb": 5621,
+   "disk_free_after_mb": 5621,
+   "process_wall_s": 0.04,
+   "peak_resident_bytes": 85590016,
+   "peak_footprint_bytes": 84001224,
+   "native": {
+    "case": "d32/fixture-1",
+    "rows": "XOR=2030,MUL=1798,SET=1186,DEREF=1174,JUMP=141,SHA3=71",
+    "cycles_with_fill": 8576,
+    "log_memory": 16,
+    "memory_cells": 7899,
+    "bytecode": 4114,
+    "committed_words": 452608,
+    "prove_s": 0.031,
+    "verify_s": 0.0047
+   }
+  },
+  {
+   "log": "leanvm-native.txt",
+   "label": "native:2x2-d16/fixture-1",
+   "date": "2026-12-14T23:20:22Z",
+   "threads": 4,
+   "completed": true,
+   "stopped_by_the_disk_guard": false,
+   "swap_out_mb": 0.0,
+   "swap_in_mb": 0.0,
+   "clean": true,
+   "swap_in_use_before_mb": 13346.0,
+   "swap_in_use_after_mb": 13346.0,
+   "load_1min_before": 29.15,
+   "disk_free_before_mb": 5621,
+   "disk_free_lowest_mb": 5621,
+   "disk_free_after_mb": 5621,
+   "process_wall_s": 0.04,
+   "peak_resident_bytes": 85131264,
+   "peak_footprint_bytes": 83542472,
+   "native": {
+    "case": "2x2-d16/fixture-1",
+    "rows": "XOR=1976,MUL=1747,SET=518,DEREF=226,JUMP=69,SHA3=65",
+    "cycles_with_fill": 5632,
+    "log_memory": 16,
+    "memory_cells": 5994,
+    "bytecode": 5466,
+    "committed_words": 415744,
+    "prove_s": 0.03,
+    "verify_s": 0.0049
+   }
+  },
+  {
+   "log": "leanvm-native.txt",
+   "label": "native:1x2-d16/fixture-1",
+   "date": "2026-12-14T23:20:23Z",
+   "threads": 4,
+   "completed": true,
+   "stopped_by_the_disk_guard": false,
+   "swap_out_mb": 0.0,
+   "swap_in_mb": 0.4,
+   "clean": true,
+   "swap_in_use_before_mb": 13346.0,
+   "swap_in_use_after_mb": 13346.0,
+   "load_1min_before": 29.15,
+   "disk_free_before_mb": 5621,
+   "disk_free_lowest_mb": 5621,
+   "disk_free_after_mb": 5621,
+   "process_wall_s": 0.04,
+   "peak_resident_bytes": 81903616,
+   "peak_footprint_bytes": 80298416,
+   "native": {
+    "case": "1x2-d16/fixture-1",
+    "rows": "XOR=1219,MUL=1239,SET=336,DEREF=114,JUMP=35,SHA3=65",
+    "cycles_with_fill": 4992,
+    "log_memory": 16,
+    "memory_cells": 4431,
+    "bytecode": 4241,
+    "committed_words": 409728,
+    "prove_s": 0.035,
+    "verify_s": 0.0049
+   }
+  },
+  {
+   "log": "privacy-pools-32-32.fixture1.circuit.txt",
+   "label": "privacy-pools-32-32:fixture1:circuit",
+   "date": "2026-12-14T23:20:29Z",
+   "threads": 4,
+   "completed": true,
+   "stopped_by_the_disk_guard": false,
+   "swap_out_mb": 0.0,
+   "swap_in_mb": 4.0,
+   "clean": true,
+   "swap_in_use_before_mb": 13346.0,
+   "swap_in_use_after_mb": 13346.0,
+   "load_1min_before": 26.7,
+   "disk_free_before_mb": 5524,
+   "disk_free_lowest_mb": 5524,
+   "disk_free_after_mb": 5524,
+   "process_wall_s": 2.78,
+   "peak_resident_bytes": 835436544,
+   "peak_footprint_bytes": 832816304,
+   "result": {
+    "mode": "circuit",
+    "rows": [
+     2030,
+     1798,
+     1186,
+     1174,
+     141,
+     71
+    ],
+    "heights": [
+     11,
+     11,
+     11,
+     11,
+     8,
+     7
+    ],
+    "log_memory": 16,
+    "log_bytecode": 13,
+    "public_input": "5de59528a1a89dd500b989835c258389cb1eb510366b8ec33a2b7f4f45774ff1",
+    "pi1_stream_s": 0.115,
+    "pi1_total_s": 0.173,
+    "pi1_verify_ms": 7.12,
+    "pi1_stream_bytes": 8464,
+    "pi1_opening_bytes": [
+     225912,
+     250296,
+     193912
+    ],
+    "pi1_claim_vars": [
+     20,
+     22,
+     18
+    ],
+    "peak_rss_after_pi1": 154288128,
+    "pi2_log_positions": 24,
+    "pi2_positions_used": 14300832,
+    "pi2_selector_pairs": 120,
+    "pi2_keccak_calls": 49,
+    "pi2_permutations": 107,
+    "sample_calldata_bytes": 577,
+    "sample_execution_gas": 27021,
+    "contract_code_bytes": 12370,
+    "claims_declared": 7,
+    "peak_rss_after_circuit": 835436544
+   }
+  },
+  {
+   "log": "privacy-pools-32-32.fixture1.full.first-run.txt",
+   "label": "privacy-pools-32-32:fixture1:full",
+   "date": "2026-12-14T22:51:29Z",
+   "threads": 4,
+   "completed": true,
+   "stopped_by_the_disk_guard": false,
+   "swap_out_mb": 5538.3,
+   "swap_in_mb": 1119.2,
+   "clean": false,
+   "swap_in_use_before_mb": 12753.12,
+   "swap_in_use_after_mb": 16976.38,
+   "load_1min_before": 10.02,
+   "disk_free_before_mb": 5609,
+   "disk_free_lowest_mb": 2506,
+   "disk_free_after_mb": 2506,
+   "process_wall_s": 23.06,
+   "peak_resident_bytes": 4195713024,
+   "peak_footprint_bytes": 11155972760,
+   "result": {
+    "mode": "full",
+    "rows": [
+     2030,
+     1798,
+     1186,
+     1174,
+     141,
+     71
+    ],
+    "heights": [
+     11,
+     11,
+     11,
+     11,
+     8,
+     7
+    ],
+    "log_memory": 16,
+    "log_bytecode": 13,
+    "public_input": "5de59528a1a89dd500b989835c258389cb1eb510366b8ec33a2b7f4f45774ff1",
+    "pi1_stream_s": 0.111,
+    "pi1_total_s": 0.167,
+    "pi1_verify_s": 0.0073,
+    "pi1_stream_bytes": 8464,
+    "pi1_opening_bytes": [
+     225912,
+     250296,
+     193912
+    ],
+    "pi1_claim_vars": [
+     20,
+     22,
+     18
+    ],
+    "peak_rss_after_pi1": 155615232,
+    "pi2_log_positions": 24,
+    "pi2_positions_used": 14300832,
+    "pi2_selector_pairs": 120,
+    "pi2_keccak_calls": 49,
+    "pi2_permutations": 107,
+    "sample_calldata_bytes": 577,
+    "sample_execution_gas": 27021,
+    "contract_code_bytes": 12370,
+    "claims_declared": 7,
+    "peak_rss_after_circuit": 835043328,
+    "pi2_setup_s": 1.503,
+    "pi2_prove_s": 7.325,
+    "pi2_open_s": 11.593,
+    "pi2_verify_s": 0.0,
+    "pi2_verify_openings_s": 0.0157,
+    "pi2_stream_bytes": 544,
+    "pi2_opening_bytes": [
+     283928,
+     296072,
+     342392,
+     343288
+    ],
+    "calldata": 577,
+    "calldata_zero_bytes": 4,
+    "execution": 27021,
+    "frame_bytes": 225,
+    "claims": 7,
+    "draft_model_alone": 36928,
+    "draft_model_gas": 63328,
+    "calldata_keccak": "1c11a908112e2ec73859348de20a13a3bc1fd547ba03c611110404f8d3e1050a",
+    "peak_rss": 4195713024
+   }
+  },
+  {
+   "log": "privacy-pools-32-32.fixture2.full.txt",
+   "label": "privacy-pools-32-32:fixture2:full",
+   "date": "2026-12-14T23:15:14Z",
+   "threads": 4,
+   "completed": true,
+   "stopped_by_the_disk_guard": false,
+   "swap_out_mb": 4959.5,
+   "swap_in_mb": 1329.1,
+   "clean": false,
+   "swap_in_use_before_mb": 13502.75,
+   "swap_in_use_after_mb": 16956.56,
+   "load_1min_before": 15.36,
+   "disk_free_before_mb": 5751,
+   "disk_free_lowest_mb": 2496,
+   "disk_free_after_mb": 1603,
+   "process_wall_s": 23.7,
+   "peak_resident_bytes": 4506075136,
+   "peak_footprint_bytes": 11155841712,
+   "result": {
+    "mode": "full",
+    "rows": [
+     2030,
+     1798,
+     1186,
+     1174,
+     141,
+     71
+    ],
+    "heights": [
+     11,
+     11,
+     11,
+     11,
+     8,
+     7
+    ],
+    "log_memory": 16,
+    "log_bytecode": 13,
+    "public_input": "583e56dd91f97ef3d9b2ea6ad5a9e6d6b8d9f587ee63331e44f8951c9a0c2545",
+    "pi1_stream_s": 0.128,
+    "pi1_total_s": 0.2,
+    "pi1_verify_ms": 7.28,
+    "pi1_stream_bytes": 8464,
+    "pi1_opening_bytes": [
+     227096,
+     249304,
+     192920
+    ],
+    "pi1_claim_vars": [
+     20,
+     22,
+     18
+    ],
+    "peak_rss_after_pi1": 148078592,
+    "pi2_log_positions": 24,
+    "pi2_positions_used": 14300832,
+    "pi2_selector_pairs": 120,
+    "pi2_keccak_calls": 49,
+    "pi2_permutations": 107,
+    "sample_calldata_bytes": 577,
+    "sample_execution_gas": 27021,
+    "contract_code_bytes": 12370,
+    "claims_declared": 7,
+    "peak_rss_after_circuit": 834994176,
+    "pi2_setup_s": 1.533,
+    "pi2_prove_s": 7.976,
+    "pi2_open_s": 9.537,
+    "pi2_verify_us": 56,
+    "pi2_verify_openings_ms": 20.83,
+    "pi2_stream_bytes": 544,
+    "pi2_opening_bytes": [
+     284888,
+     297032,
+     343800,
+     343416
+    ],
+    "calldata": 577,
+    "calldata_zero_bytes": 2,
+    "execution": 27021,
+    "frame_bytes": 225,
+    "claims": 7,
+    "draft_model_alone": 36928,
+    "draft_model_gas": 63328,
+    "calldata_keccak": "3b14649cad630f476ece0cb3200c26fa57d22091089a9bd2f314df8a079cc855",
+    "peak_rss": 4506075136
+   }
+  },
+  {
+   "log": "railgun-1x2-16.fixture1.circuit.txt",
+   "label": "railgun-1x2-16:fixture1:circuit",
+   "date": "2026-12-14T23:20:34Z",
+   "threads": 4,
+   "completed": true,
+   "stopped_by_the_disk_guard": false,
+   "swap_out_mb": 0.0,
+   "swap_in_mb": 0.8,
+   "clean": true,
+   "swap_in_use_before_mb": 13338.0,
+   "swap_in_use_after_mb": 13338.0,
+   "load_1min_before": 25.12,
+   "disk_free_before_mb": 5517,
+   "disk_free_lowest_mb": 5517,
+   "disk_free_after_mb": 5516,
+   "process_wall_s": 1.89,
+   "peak_resident_bytes": 834732032,
+   "peak_footprint_bytes": 832095384,
+   "result": {
+    "mode": "circuit",
+    "rows": [
+     1219,
+     1239,
+     336,
+     114,
+     35,
+     65
+    ],
+    "heights": [
+     11,
+     11,
+     9,
+     7,
+     6,
+     7
+    ],
+    "log_memory": 16,
+    "log_bytecode": 13,
+    "public_input": "18d43f26b4aaabc6f0a0fd41033cb5f88a27eaa6de4ed96442052766cf2cff9e",
+    "pi1_stream_s": 0.117,
+    "pi1_total_s": 0.177,
+    "pi1_verify_ms": 6.78,
+    "pi1_stream_bytes": 8464,
+    "pi1_opening_bytes": [
+     229080,
+     251384,
+     195224
+    ],
+    "pi1_claim_vars": [
+     20,
+     22,
+     18
+    ],
+    "peak_rss_after_pi1": 153026560,
+    "pi2_log_positions": 24,
+    "pi2_positions_used": 14300144,
+    "pi2_selector_pairs": 120,
+    "pi2_keccak_calls": 49,
+    "pi2_permutations": 107,
+    "sample_calldata_bytes": 577,
+    "sample_execution_gas": 27021,
+    "contract_code_bytes": 12370,
+    "claims_declared": 7,
+    "peak_rss_after_circuit": 834732032
+   }
+  },
+  {
+   "log": "railgun-1x2-16.fixture1.full.txt",
+   "label": "railgun-1x2-16:fixture1:full",
+   "date": "2026-12-14T23:06:37Z",
+   "threads": 4,
+   "completed": true,
+   "stopped_by_the_disk_guard": false,
+   "swap_out_mb": 5985.0,
+   "swap_in_mb": 1249.6,
+   "clean": false,
+   "swap_in_use_before_mb": 12534.94,
+   "swap_in_use_after_mb": 17054.75,
+   "load_1min_before": 25.23,
+   "disk_free_before_mb": 6499,
+   "disk_free_lowest_mb": 2196,
+   "disk_free_after_mb": 1319,
+   "process_wall_s": 28.77,
+   "peak_resident_bytes": 3139026944,
+   "peak_footprint_bytes": 11155628672,
+   "result": {
+    "mode": "full",
+    "rows": [
+     1219,
+     1239,
+     336,
+     114,
+     35,
+     65
+    ],
+    "heights": [
+     11,
+     11,
+     9,
+     7,
+     6,
+     7
+    ],
+    "log_memory": 16,
+    "log_bytecode": 13,
+    "public_input": "18d43f26b4aaabc6f0a0fd41033cb5f88a27eaa6de4ed96442052766cf2cff9e",
+    "pi1_stream_s": 0.121,
+    "pi1_total_s": 0.181,
+    "pi1_verify_ms": 6.96,
+    "pi1_stream_bytes": 8464,
+    "pi1_opening_bytes": [
+     229080,
+     251384,
+     195224
+    ],
+    "pi1_claim_vars": [
+     20,
+     22,
+     18
+    ],
+    "peak_rss_after_pi1": 152174592,
+    "pi2_log_positions": 24,
+    "pi2_positions_used": 14300144,
+    "pi2_selector_pairs": 120,
+    "pi2_keccak_calls": 49,
+    "pi2_permutations": 107,
+    "sample_calldata_bytes": 577,
+    "sample_execution_gas": 27021,
+    "contract_code_bytes": 12370,
+    "claims_declared": 7,
+    "peak_rss_after_circuit": 834879488,
+    "pi2_setup_s": 1.871,
+    "pi2_prove_s": 8.925,
+    "pi2_open_s": 11.815,
+    "pi2_verify_us": 143,
+    "pi2_verify_openings_ms": 20.11,
+    "pi2_stream_bytes": 544,
+    "pi2_opening_bytes": [
+     284280,
+     295368,
+     341368,
+     343960
+    ],
+    "calldata": 577,
+    "calldata_zero_bytes": 7,
+    "execution": 27021,
+    "frame_bytes": 225,
+    "claims": 7,
+    "draft_model_alone": 36928,
+    "draft_model_gas": 63328,
+    "calldata_keccak": "ea7cd033e1c30fb66c5606a7aace54cea60543e7f552bcf51e40ec96e7635578",
+    "peak_rss": 3139026944
+   }
+  },
+  {
+   "log": "railgun-2x2-16.fixture1.circuit.txt",
+   "label": "railgun-2x2-16:fixture1:circuit",
+   "date": "2026-12-14T23:20:32Z",
+   "threads": 4,
+   "completed": true,
+   "stopped_by_the_disk_guard": false,
+   "swap_out_mb": 0.0,
+   "swap_in_mb": 1.0,
+   "clean": true,
+   "swap_in_use_before_mb": 13346.0,
+   "swap_in_use_after_mb": 13338.0,
+   "load_1min_before": 26.7,
+   "disk_free_before_mb": 5520,
+   "disk_free_lowest_mb": 5520,
+   "disk_free_after_mb": 5520,
+   "process_wall_s": 1.88,
+   "peak_resident_bytes": 834928640,
+   "peak_footprint_bytes": 832259176,
+   "result": {
+    "mode": "circuit",
+    "rows": [
+     1976,
+     1747,
+     518,
+     226,
+     69,
+     65
+    ],
+    "heights": [
+     11,
+     11,
+     10,
+     8,
+     7,
+     7
+    ],
+    "log_memory": 16,
+    "log_bytecode": 13,
+    "public_input": "d890108c2dc110763d9aa9d3ba8aab7ebd652e575184a53e0f6dca70b3531367",
+    "pi1_stream_s": 0.106,
+    "pi1_total_s": 0.162,
+    "pi1_verify_ms": 7.05,
+    "pi1_stream_bytes": 8464,
+    "pi1_opening_bytes": [
+     226936,
+     251992,
+     193368
+    ],
+    "pi1_claim_vars": [
+     20,
+     22,
+     18
+    ],
+    "peak_rss_after_pi1": 146571264,
+    "pi2_log_positions": 24,
+    "pi2_positions_used": 14299680,
+    "pi2_selector_pairs": 120,
+    "pi2_keccak_calls": 49,
+    "pi2_permutations": 107,
+    "sample_calldata_bytes": 577,
+    "sample_execution_gas": 27021,
+    "contract_code_bytes": 12370,
+    "claims_declared": 7,
+    "peak_rss_after_circuit": 834928640
+   }
+  },
+  {
+   "log": "railgun-2x2-16.fixture1.full.txt",
+   "label": "railgun-2x2-16:fixture1:full",
+   "date": "2026-12-14T23:11:12Z",
+   "threads": 4,
+   "completed": true,
+   "stopped_by_the_disk_guard": false,
+   "swap_out_mb": 3756.4,
+   "swap_in_mb": 587.4,
+   "clean": false,
+   "swap_in_use_before_mb": 13311.12,
+   "swap_in_use_after_mb": 16350.06,
+   "load_1min_before": 23.0,
+   "disk_free_before_mb": 5760,
+   "disk_free_lowest_mb": 2660,
+   "disk_free_after_mb": 2660,
+   "process_wall_s": 21.61,
+   "peak_resident_bytes": 4695769088,
+   "peak_footprint_bytes": 11155563160,
+   "result": {
+    "mode": "full",
+    "rows": [
+     1976,
+     1747,
+     518,
+     226,
+     69,
+     65
+    ],
+    "heights": [
+     11,
+     11,
+     10,
+     8,
+     7,
+     7
+    ],
+    "log_memory": 16,
+    "log_bytecode": 13,
+    "public_input": "d890108c2dc110763d9aa9d3ba8aab7ebd652e575184a53e0f6dca70b3531367",
+    "pi1_stream_s": 0.116,
+    "pi1_total_s": 0.174,
+    "pi1_verify_ms": 6.93,
+    "pi1_stream_bytes": 8464,
+    "pi1_opening_bytes": [
+     226936,
+     251992,
+     193368
+    ],
+    "pi1_claim_vars": [
+     20,
+     22,
+     18
+    ],
+    "peak_rss_after_pi1": 154025984,
+    "pi2_log_positions": 24,
+    "pi2_positions_used": 14299680,
+    "pi2_selector_pairs": 120,
+    "pi2_keccak_calls": 49,
+    "pi2_permutations": 107,
+    "sample_calldata_bytes": 577,
+    "sample_execution_gas": 27021,
+    "contract_code_bytes": 12370,
+    "claims_declared": 7,
+    "peak_rss_after_circuit": 834502656,
+    "pi2_setup_s": 1.448,
+    "pi2_prove_s": 7.66,
+    "pi2_open_s": 8.15,
+    "pi2_verify_us": 152,
+    "pi2_verify_openings_ms": 87.18,
+    "pi2_stream_bytes": 544,
+    "pi2_opening_bytes": [
+     284888,
+     297640,
+     342488,
+     343288
+    ],
+    "calldata": 577,
+    "calldata_zero_bytes": 5,
+    "execution": 27021,
+    "frame_bytes": 225,
+    "claims": 7,
+    "draft_model_alone": 36928,
+    "draft_model_gas": 63328,
+    "calldata_keccak": "c3e13db5637ea0830e2481f75c431153125f8863a11adcb21a4d50aabbb1a33f",
+    "peak_rss": 4695769088
+   }
+  },
+  {
+   "log": "synthetic-4096.circuit.txt",
+   "label": "synthetic:4096:circuit",
+   "date": "2026-12-14T23:20:43Z",
+   "threads": 4,
+   "completed": true,
+   "stopped_by_the_disk_guard": false,
+   "swap_out_mb": 0.0,
+   "swap_in_mb": 1.3,
+   "clean": true,
+   "swap_in_use_before_mb": 13338.0,
+   "swap_in_use_after_mb": 13330.0,
+   "load_1min_before": 23.43,
+   "disk_free_before_mb": 5486,
+   "disk_free_lowest_mb": 5486,
+   "disk_free_after_mb": 5486,
+   "process_wall_s": 2.61,
+   "peak_resident_bytes": 901595136,
+   "peak_footprint_bytes": 899548456,
+   "result": {
+    "mode": "circuit",
+    "rows": [
+     4096,
+     36864,
+     45061,
+     24583,
+     4099,
+     4096
+    ],
+    "heights": [
+     12,
+     16,
+     16,
+     15,
+     13,
+     12
+    ],
+    "log_memory": 18,
+    "log_bytecode": 11,
+    "public_input": 0,
+    "pi1_stream_s": 0.642,
+    "pi1_total_s": 0.858,
+    "pi1_verify_ms": 7.84,
+    "pi1_stream_bytes": 8896,
+    "pi1_opening_bytes": [
+     284696,
+     284408,
+     205608
+    ],
+    "pi1_claim_vars": [
+     24,
+     24,
+     19
+    ],
+    "peak_rss_after_pi1": 901595136,
+    "pi2_log_positions": 24,
+    "pi2_positions_used": 15225232,
+    "pi2_selector_pairs": 130,
+    "pi2_keccak_calls": 55,
+    "pi2_permutations": 114,
+    "sample_calldata_bytes": 577,
+    "sample_execution_gas": 27766,
+    "contract_code_bytes": 12720,
+    "claims_declared": 7,
+    "peak_rss_after_circuit": 901595136
+   }
+  },
+  {
+   "log": "synthetic-512.circuit.txt",
+   "label": "synthetic:512:circuit",
+   "date": "2026-12-14T23:20:41Z",
+   "threads": 4,
+   "completed": true,
+   "stopped_by_the_disk_guard": false,
+   "swap_out_mb": 0.0,
+   "swap_in_mb": 0.2,
+   "clean": true,
+   "swap_in_use_before_mb": 13338.0,
+   "swap_in_use_after_mb": 13338.0,
+   "load_1min_before": 23.43,
+   "disk_free_before_mb": 5508,
+   "disk_free_lowest_mb": 5507,
+   "disk_free_after_mb": 5507,
+   "process_wall_s": 1.94,
+   "peak_resident_bytes": 838778880,
+   "peak_footprint_bytes": 836158640,
+   "result": {
+    "mode": "circuit",
+    "rows": [
+     512,
+     4608,
+     5637,
+     3079,
+     515,
+     512
+    ],
+    "heights": [
+     9,
+     13,
+     13,
+     12,
+     10,
+     9
+    ],
+    "log_memory": 16,
+    "log_bytecode": 11,
+    "public_input": 0,
+    "pi1_stream_s": 0.145,
+    "pi1_total_s": 0.212,
+    "pi1_verify_ms": 6.99,
+    "pi1_stream_bytes": 8560,
+    "pi1_opening_bytes": [
+     240552,
+     251544,
+     182376
+    ],
+    "pi1_claim_vars": [
+     21,
+     22,
+     17
+    ],
+    "peak_rss_after_pi1": 175030272,
+    "pi2_log_positions": 24,
+    "pi2_positions_used": 14560640,
+    "pi2_selector_pairs": 131,
+    "pi2_keccak_calls": 51,
+    "pi2_permutations": 109,
+    "sample_calldata_bytes": 577,
+    "sample_execution_gas": 27840,
+    "contract_code_bytes": 12754,
+    "claims_declared": 7,
+    "peak_rss_after_circuit": 838778880
+   }
+  },
+  {
+   "log": "synthetic-65.circuit.txt",
+   "label": "synthetic:65:circuit",
+   "date": "2026-12-14T23:20:36Z",
+   "threads": 4,
+   "completed": true,
+   "stopped_by_the_disk_guard": false,
+   "swap_out_mb": 0.0,
+   "swap_in_mb": 0.3,
+   "clean": true,
+   "swap_in_use_before_mb": 13338.0,
+   "swap_in_use_after_mb": 13338.0,
+   "load_1min_before": 25.12,
+   "disk_free_before_mb": 5514,
+   "disk_free_lowest_mb": 5514,
+   "disk_free_after_mb": 5514,
+   "process_wall_s": 1.82,
+   "peak_resident_bytes": 838860800,
+   "peak_footprint_bytes": 836240560,
+   "result": {
+    "mode": "circuit",
+    "rows": [
+     65,
+     585,
+     720,
+     397,
+     68,
+     65
+    ],
+    "heights": [
+     7,
+     10,
+     10,
+     9,
+     7,
+     7
+    ],
+    "log_memory": 16,
+    "log_bytecode": 11,
+    "public_input": 0,
+    "pi1_stream_s": 0.102,
+    "pi1_total_s": 0.153,
+    "pi1_verify_ms": 6.51,
+    "pi1_stream_bytes": 8320,
+    "pi1_opening_bytes": [
+     228344,
+     239432,
+     182248
+    ],
+    "pi1_claim_vars": [
+     20,
+     21,
+     17
+    ],
+    "peak_rss_after_pi1": 124272640,
+    "pi2_log_positions": 24,
+    "pi2_positions_used": 14161952,
+    "pi2_selector_pairs": 119,
+    "pi2_keccak_calls": 49,
+    "pi2_permutations": 106,
+    "sample_calldata_bytes": 577,
+    "sample_execution_gas": 26946,
+    "contract_code_bytes": 12335,
+    "claims_declared": 7,
+    "peak_rss_after_circuit": 838860800
+   }
+  },
+  {
+   "log": "synthetic-71.circuit.txt",
+   "label": "synthetic:71:circuit",
+   "date": "2026-12-14T23:20:38Z",
+   "threads": 4,
+   "completed": true,
+   "stopped_by_the_disk_guard": false,
+   "swap_out_mb": 0.0,
+   "swap_in_mb": 0.2,
+   "clean": true,
+   "swap_in_use_before_mb": 13338.0,
+   "swap_in_use_after_mb": 13338.0,
+   "load_1min_before": 23.43,
+   "disk_free_before_mb": 5512,
+   "disk_free_lowest_mb": 5511,
+   "disk_free_after_mb": 5511,
+   "process_wall_s": 1.83,
+   "peak_resident_bytes": 838942720,
+   "peak_footprint_bytes": 836338888,
+   "result": {
+    "mode": "circuit",
+    "rows": [
+     71,
+     639,
+     786,
+     433,
+     74,
+     71
+    ],
+    "heights": [
+     7,
+     10,
+     10,
+     9,
+     7,
+     7
+    ],
+    "log_memory": 16,
+    "log_bytecode": 11,
+    "public_input": 0,
+    "pi1_stream_s": 0.097,
+    "pi1_total_s": 0.14,
+    "pi1_verify_ms": 6.51,
+    "pi1_stream_bytes": 8320,
+    "pi1_opening_bytes": [
+     226200,
+     238504,
+     180264
+    ],
+    "pi1_claim_vars": [
+     20,
+     21,
+     17
+    ],
+    "peak_rss_after_pi1": 124370944,
+    "pi2_log_positions": 24,
+    "pi2_positions_used": 14161952,
+    "pi2_selector_pairs": 119,
+    "pi2_keccak_calls": 49,
+    "pi2_permutations": 106,
+    "sample_calldata_bytes": 577,
+    "sample_execution_gas": 26946,
+    "contract_code_bytes": 12335,
+    "claims_declared": 7,
+    "peak_rss_after_circuit": 838942720
+   }
+  }
+ ]
+}

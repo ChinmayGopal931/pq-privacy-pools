@@ -1,0 +1,10 @@
+CASE d32/fixture-1 circuit=accept reference=accept program=accept AGREE rows=XOR=2030,MUL=1798,SET=1186,DEREF=1174,JUMP=141,SHA3=71 cycles=6400 memory_cells=7324
+CASE d32/fixture-2 circuit=accept reference=accept program=accept AGREE rows=XOR=2030,MUL=1798,SET=1186,DEREF=1174,JUMP=141,SHA3=71 cycles=6400 memory_cells=7324
+CASE d32/fixture-3 circuit=accept reference=accept program=accept AGREE rows=XOR=2030,MUL=1798,SET=1186,DEREF=1174,JUMP=141,SHA3=71 cycles=6400 memory_cells=7324
+CASE d32/path-state-sibling circuit=reject reference=reject program=reject AGREE fault="write-once conflict at cell 1520: had 0:c9780ec6fa796e56:5f5af1ac92f87d29, new 0:b989835c258389:5de59528a1a89dd5 at pc 1457 (in main (line 222))"
+CASE d32/path-asp-side circuit=reject reference=reject program=reject AGREE fault="write-once conflict at cell 1520: had 0:3bad6cb650ebc0df:743d011645b0a1c4, new 0:b989835c258389:5de59528a1a89dd5 at pc 1457 (in main (line 222))"
+CASE d32/nullifier-claimed-hash circuit=reject reference=reject program=reject AGREE fault="write-once conflict at cell 1520: had 0:b989835c258389:5de59528a1a89dd5, new 0:9bfd5a2c8d2dc82d:e8ea05adc2f9d0da at pc 1457 (in main (line 222))"
+CASE d32/nullifier-reused circuit=reject reference=reject("the new nullifier is the existing one") program=reject AGREE fault="write-once conflict at cell 1440: had 0:0:0, new 0:0:1 at pc 1404 (in main (line 173))"
+CASE d32/amount-more-than-held-own-signals circuit=reject reference=reject program=reject AGREE fault="write-once conflict at cell 1520: had 0:b7addbcae41af21:9c954c3e70b00b67, new 0:a5d36b7e29c5c455:ef25302deb32b442 at pc 1457 (in main (line 222))"
+CASE d32/depth-declared-33 circuit=reject reference=reject("a declared depth is above the maximum") program=reject AGREE fault="write-once conflict at cell 1301: had 0:0:0, new 0:0:1 at pc 1348 (in main (line 144))"
+SUMMARY cases=9 accepted=3 rejected=6 disagreements=0

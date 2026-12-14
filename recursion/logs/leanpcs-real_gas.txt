@@ -1,0 +1,54 @@
+HOST page_bytes=16384 threads=4 date=2026-12-14T23:20:46Z min_free_kb=1500000
+START label=leanpcs:real_gas date=23:20:46 swap_pages=310295539,346770154 free_pages=58587 inactive_pages=308688 swap_used=13330.00M load_1min=26.04 disk_free_kb=5617148
+
+running 1 test
+keccak128_rec4 × D16v: 2^24 positions, 176 pairs (7 pull-less, the holes), 74 groups (368 formula terms, 104 products), blocks up to 2^19 rows, 99 public terms, 3 reads; π1: 0 calls
+== keccak128_rec4 × D16v (real circuit)
+calldata 577 B (5 zero, stream 544 B), calldata gas 9172; code 14328 B; 798 FIELD_MUL, 851 XOR, 6 hashes (880 B), 3 checks, memory 548 words
+execution: 31212; 7 claims declared, 4 encoded, 117 words written for them
+      8812  pi2: indicators (denominators)
+      8558  pi2: push formulas
+      3422  claims: written, hashed, checked declared in the frame
+      2897  pi2: identity and claims
+      2336  pi2: the row's cells (fold)
+      1208  pi2: the inversion
+       913  pi2: indicators (block vanishing polynomials)
+       832  pi2: digits
+       797  transcript (Keccak-256 chain)
+       776  calldata reads
+       512  pi2: public side (ports)
+       123  setup
+        26  entry: length, no value
+   deployment: 14321 B of code, 2900220 execution, 3124392 tx (EIP-7976 floor, no base)
+frame transaction (EIP-8141, EIP-7976 floor; sample calldata): standard 40384 / floor 36928; with the frame of PCS claims and pcs_gas: standard 55984 / floor 63328, paid 63328
+parity
+
+keccak_rec4 × D16v: 2^24 positions, 232 pairs (4 pull-less, the holes), 74 groups (368 formula terms, 104 products), blocks up to 2^19 rows, 102 public terms, 3 reads; π1: 0 calls
+== keccak_rec4 × D16v (real circuit)
+calldata 577 B (5 zero, stream 544 B), calldata gas 9172; code 16287 B; 910 FIELD_MUL, 963 XOR, 6 hashes (880 B), 3 checks, memory 660 words
+execution: 35452; 7 claims declared, 4 encoded, 117 words written for them
+     12633  pi2: indicators (denominators)
+      8902  pi2: push formulas
+      3463  claims: written, hashed, checked declared in the frame
+      2901  pi2: identity and claims
+      2350  pi2: the row's cells (fold)
+      1208  pi2: the inversion
+       922  pi2: indicators (block vanishing polynomials)
+       832  pi2: digits
+       797  transcript (Keccak-256 chain)
+       779  calldata reads
+       514  pi2: public side (ports)
+       125  setup
+        26  entry: length, no value
+   deployment: 16280 B of code, 3292622 execution, 3547394 tx (EIP-7976 floor, no base)
+frame transaction (EIP-8141, EIP-7976 floor; sample calldata): standard 44624 / floor 36928; with the frame of PCS claims and pcs_gas: standard 60224 / floor 63328, paid 63328
+parity
+
+test real_gas ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 2.79s
+
+DISK label=leanpcs:real_gas lowest_free_kb=5617016
+STDERR <jemalloc>: No THP support: thp:always
+TIME real_s=3.72 max_rss=895729664 peak_footprint=893961416
+END label=leanpcs:real_gas date=23:20:50 swap_pages=310295643,346770154 free_pages=58415 inactive_pages=313331 swap_used=13330.00M load_1min=26.27 disk_free_kb=5616788

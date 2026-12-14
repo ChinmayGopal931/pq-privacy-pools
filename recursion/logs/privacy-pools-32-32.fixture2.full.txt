@@ -1,0 +1,41 @@
+HOST page_bytes=16384 threads=4 date=2026-12-14T23:15:14Z min_free_kb=1700000
+START label=privacy-pools-32-32:fixture2:full date=23:15:14 swap_pages=310041999,346438967 free_pages=5158 inactive_pages=353584 swap_used=13502.75M load_1min=15.36 disk_free_kb=5889300
+
+running 1 test
+trace <work>/traces/privacy-pools-32-32-fixture-2: rows [2030, 1798, 1186, 1174, 141, 71], heights [11, 11, 11, 11, 8, 7], memory 2^16, bytecode 2^13; setup commitment F 24c66d8f9fd18e9b366f4aebe43132fac302aa37b80730a1fcbb1d7e37922641 (0.01 s)
+  first proof, table C1: 664192 words placed, committed as 2^20 words
+  first proof, table Setup: 196608 words placed, committed as 2^18 words
+  first proof, table C2: 2203011 words placed, committed as 2^22 words
+first proof: 0.128 s to its stream, 0.200 s with its three opening proofs; stream 8464 B, opening proofs [227096, 249304, 192920] B; verified in Rust in 0.007 s; 5 flipped proof bytes and 3 flipped public-input bytes refused; peak RSS 0.15 GB
+second proof's circuit: 2^24 positions, 14300832 used (85.2%), 120 selector pairs; the first proof's verifier makes 49 Keccak-256 calls and 107 Keccak-f permutations in it (the three claims' hashes included); compiled in 0.81 s
+== the contract on sample calldata (no second proof)
+calldata 577 B (5 zero, stream 544 B), calldata gas 9172; code 12370 B; 686 FIELD_MUL, 739 XOR, 6 hashes (880 B), 3 checks, memory 436 words
+execution: 27021; 7 claims declared, 4 encoded, 117 words written for them
+      8497  pi2: push formulas
+      4756  pi2: indicators (denominators)
+      3381  claims: written, hashed, checked declared in the frame
+      2893  pi2: identity and claims
+      2324  pi2: the row's cells (fold)
+      1208  pi2: the inversion
+       905  pi2: indicators (block vanishing polynomials)
+       832  pi2: digits
+       797  transcript (Keccak-256 chain)
+       771  calldata reads
+       508  pi2: public side (ports)
+       123  setup
+        26  entry: length, no value
+   deployment: 12363 B of code, 2508032 execution, 2701536 tx (EIP-7976 floor, no base)
+frame transaction (EIP-8141, EIP-7976 floor; sample calldata): standard 36193 / floor 36928; with the frame of PCS claims and pcs_gas: standard 51793 / floor 63328, paid 63328
+the contract returns the Rust verifier's 118 words on a sample stream
+second proof: setup commitment 1.53 s (once a circuit), proof 7.976 s, four opening proofs 9.537 s; stream 544 B, opening proofs [284888, 297032, 343800, 343416] B; openings verified in Rust in 0.021 s; peak RSS 4.51 GB
+contract: accepts the real calldata, 577 B (2 zero), execution 27021 gas; 1152 flipped calldata bits, a missing claim and 7 changed claims refused; frame of claims 225 B, 7 claims; the second proof verified in Rust in 56 microseconds
+leanPCS's draft pricing of that call, not a measurement: alone standard 36229 / floor 36928; with the frame and the claims' charge standard 51817 / floor 63328, paid 63328
+RESULT mode=full rows=2030,1798,1186,1174,141,71 heights=11,11,11,11,8,7 log_memory=16 log_bytecode=13 public_input=583e56dd91f97ef3d9b2ea6ad5a9e6d6b8d9f587ee63331e44f8951c9a0c2545 pi1_stream_s=0.128 pi1_total_s=0.200 pi1_verify_ms=7.28 pi1_stream_bytes=8464 pi1_opening_bytes=227096,249304,192920 pi1_claim_vars=20,22,18 peak_rss_after_pi1=148078592 pi2_log_positions=24 pi2_positions_used=14300832 pi2_selector_pairs=120 pi2_keccak_calls=49 pi2_permutations=107 sample_calldata_bytes=577 sample_execution_gas=27021 contract_code_bytes=12370 claims_declared=7 peak_rss_after_circuit=834994176 pi2_setup_s=1.533 pi2_prove_s=7.976 pi2_open_s=9.537 pi2_verify_us=56 pi2_verify_openings_ms=20.83 pi2_stream_bytes=544 pi2_opening_bytes=284888,297032,343800,343416 calldata=577 calldata_zero_bytes=2 execution=27021 frame_bytes=225 claims=7 draft_model_alone=36928 draft_model_gas=63328 calldata_keccak=3b14649cad630f476ece0cb3200c26fa57d22091089a9bd2f314df8a079cc855 peak_rss=4506075136
+test pool_recursion ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 22.90s
+
+DISK label=privacy-pools-32-32:fixture2:full lowest_free_kb=2555896
+STDERR <jemalloc>: No THP support: thp:always
+TIME real_s=23.70 max_rss=4506075136 peak_footprint=11155841712
+END label=privacy-pools-32-32:fixture2:full date=23:15:38 swap_pages=310123120,346741671 free_pages=498472 inactive_pages=90336 swap_used=16956.56M load_1min=28.96 disk_free_kb=1641808

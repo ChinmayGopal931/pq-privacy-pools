@@ -1,0 +1,38 @@
+HOST page_bytes=16384 threads=4 date=2026-12-14T23:20:43Z min_free_kb=1500000
+START label=synthetic:4096:circuit date=23:20:43 swap_pages=310295459,346770154 free_pages=55883 inactive_pages=310133 swap_used=13338.00M load_1min=23.43 disk_free_kb=5617292
+
+running 1 test
+trace <work>/traces/synthetic-4096: rows [4096, 36864, 45061, 24583, 4099, 4096], heights [12, 16, 16, 15, 13, 12], memory 2^18, bytecode 2^11; setup commitment F 23f099b377c60c839df3886d46d60c4cc631488fa5333b282ee98f5c34193fd1 (0.01 s)
+  first proof, table C1: 12146688 words placed, committed as 2^24 words
+  first proof, table Setup: 294912 words placed, committed as 2^19 words
+  first proof, table C2: 12263427 words placed, committed as 2^24 words
+first proof: 0.642 s to its stream, 0.858 s with its three opening proofs; stream 8896 B, opening proofs [284696, 284408, 205608] B; verified in Rust in 0.008 s; 5 flipped proof bytes and 3 flipped public-input bytes refused; peak RSS 0.90 GB
+second proof's circuit: 2^24 positions, 15225232 used (90.7%), 130 selector pairs; the first proof's verifier makes 55 Keccak-256 calls and 114 Keccak-f permutations in it (the three claims' hashes included); compiled in 0.79 s
+== the contract on sample calldata (no second proof)
+calldata 577 B (5 zero, stream 544 B), calldata gas 9172; code 12720 B; 706 FIELD_MUL, 759 XOR, 6 hashes (880 B), 3 checks, memory 456 words
+execution: 27766; 7 claims declared, 4 encoded, 117 words written for them
+      8503  pi2: push formulas
+      5484  pi2: indicators (denominators)
+      3389  claims: written, hashed, checked declared in the frame
+      2893  pi2: identity and claims
+      2327  pi2: the row's cells (fold)
+      1208  pi2: the inversion
+       904  pi2: indicators (block vanishing polynomials)
+       832  pi2: digits
+       797  transcript (Keccak-256 chain)
+       772  calldata reads
+       509  pi2: public side (ports)
+       122  setup
+        26  entry: length, no value
+   deployment: 12713 B of code, 2578137 execution, 2777193 tx (EIP-7976 floor, no base)
+frame transaction (EIP-8141, EIP-7976 floor; sample calldata): standard 36938 / floor 36928; with the frame of PCS claims and pcs_gas: standard 52538 / floor 63328, paid 63328
+the contract returns the Rust verifier's 118 words on a sample stream
+RESULT mode=circuit rows=4096,36864,45061,24583,4099,4096 heights=12,16,16,15,13,12 log_memory=18 log_bytecode=11 public_input=0000000000000000000000000000000000000000000000000000000000000000 pi1_stream_s=0.642 pi1_total_s=0.858 pi1_verify_ms=7.84 pi1_stream_bytes=8896 pi1_opening_bytes=284696,284408,205608 pi1_claim_vars=24,24,19 peak_rss_after_pi1=901595136 pi2_log_positions=24 pi2_positions_used=15225232 pi2_selector_pairs=130 pi2_keccak_calls=55 pi2_permutations=114 sample_calldata_bytes=577 sample_execution_gas=27766 contract_code_bytes=12720 claims_declared=7 peak_rss_after_circuit=901595136
+test pool_recursion ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.61s
+
+DISK label=synthetic:4096:circuit lowest_free_kb=5617212
+STDERR <jemalloc>: No THP support: thp:always
+TIME real_s=2.61 max_rss=901595136 peak_footprint=899548456
+END label=synthetic:4096:circuit date=23:20:46 swap_pages=310295539,346770154 free_pages=58677 inactive_pages=308608 swap_used=13330.00M load_1min=26.04 disk_free_kb=5617172

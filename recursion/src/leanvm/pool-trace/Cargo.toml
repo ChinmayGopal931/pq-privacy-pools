@@ -1,0 +1,17 @@
+# Research code for pq-privacy-pools/recursion. A crate for a leanVM tree at commit 9d50c92a3
+# (https://github.com/leanEthereum/leanVM, MIT OR Apache-2.0): ../../../reproduce.sh copies it to bins/pool-trace.
+[package]
+name = "pool-trace"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+leanvm_core.workspace = true
+lean_compiler.workspace = true
+primitives.workspace = true
+# Keccak-256 from a library that leanVM's own hashing does not use: the reference the program is checked against.
+sha3 = "0.11"

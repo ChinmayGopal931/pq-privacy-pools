@@ -1,0 +1,31 @@
+HOST page_bytes=16384 threads=4 date=2026-12-14T22:35:22Z min_free_kb=3145728
+START label=stage1-real_end_to_end-128-decay0 date=22:35:22 swap_pages=309277560,345154714 free_pages=3594 inactive_pages=288770 swap_used=12300.38M load_1min=10.10 disk_free_kb=6898488
+
+running 1 test
+keccak128_rec4 × D16v: compiled, adapted, checked in 1.5 s (the compile, which a proof's witness needs, 0.93 s); peak RSS 1.10 GB
+setup committed in 1.5 s
+      0.22 s  W: transform, commit
+      0.94 s  h, P on V_m, their coefficients
+      1.60 s  q, q_P on the extension coset, their coefficients
+      3.70 s  Q: table, commit
+      0.11 s  t: the values
+prove 6.6 s, open 8.5 s; peak RSS 6.76 GB
+pi2 stream keccak 25661e9e27e76bacc7dc4cf2ea25e1672a3ff01eaea0ffeb10edf42bae394fcf
+pi2 roots 7462a15de6ef5e726cae9b535b71bf4206fda4b06eb9aeb21cb12bc8e90893b9 b0d2d17784c8d20712e140a0dde053210f5b1c4fb5a007ab170e68ec364269a0
+pi2 openings keccak 34d03681b1008a369ab339a515078fd6b33fb4bb3d3b3e9d55e2d98d9f22bcad
+pi2 openings W, setup, Q (identity, pushes): [285720, 296328, 342040, 343992] bytes
+π1's claims hashed in π2's circuit: payloads [0, 1, 2]; the contract encodes payloads [3, 4, 5, 6]
+pi2 calldata keccak 68f5f0249570ef4938036f89959990dd7085440654c93faec41a07e0b352722e
+frame and calldata attacks rejected; every one of 576 calldata bytes flipped at 2 bits rejected
+the real calldata: 577 B (4 zero); execution 31212 (the verifying build); standard 40396, floor 36928: 40396
+with its frame of PCS claims (225 B, 7 claims) and pcs_gas (12000): standard 55996, floor 63328: 63328
+end to end: π1's real proof → π2's proof (577 B of calldata) → the contract accepts, its frame declaring its 7 claims
+BENCH leanvm calldata=577 piop=40396 claims=7 total=63328
+test real_end_to_end ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 20.06s
+
+DISK label=stage1-real_end_to_end-128-decay0 lowest_free_kb=3498484
+STDERR <jemalloc>: No THP support: thp:always
+TIME real_s=20.07 max_rss=6759825408 peak_footprint=11435959128
+END label=stage1-real_end_to_end-128-decay0 date=22:35:42 swap_pages=309306208,345429906 free_pages=572146 inactive_pages=74077 swap_used=16140.19M load_1min=16.49 disk_free_kb=2669380

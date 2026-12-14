@@ -1,0 +1,18 @@
+HOST page_bytes=16384 threads=4 date=2026-12-14T23:20:21Z min_free_kb=1500000
+START label=native:d32/fixture-1 date=23:20:21 swap_pages=310294942,346770154 free_pages=104814 inactive_pages=289154 swap_used=13346.00M load_1min=29.15 disk_free_kb=5755664
+NATIVE case=d32/fixture-1 rows=XOR=2030,MUL=1798,SET=1186,DEREF=1174,JUMP=141,SHA3=71 cycles_with_fill=8576 log_memory=16 memory_cells=7899 bytecode=4114 committed_words=452608 prove_s=0.031 verify_s=0.0047
+DISK label=native:d32/fixture-1 lowest_free_kb=5755664
+TIME real_s=0.04 max_rss=85590016 peak_footprint=84001224
+END label=native:d32/fixture-1 date=23:20:22 swap_pages=310294942,346770154 free_pages=104050 inactive_pages=280689 swap_used=13346.00M load_1min=29.15 disk_free_kb=5755640
+HOST page_bytes=16384 threads=4 date=2026-12-14T23:20:22Z min_free_kb=1500000
+START label=native:2x2-d16/fixture-1 date=23:20:22 swap_pages=310294942,346770154 free_pages=104075 inactive_pages=280634 swap_used=13346.00M load_1min=29.15 disk_free_kb=5755640
+NATIVE case=2x2-d16/fixture-1 rows=XOR=1976,MUL=1747,SET=518,DEREF=226,JUMP=69,SHA3=65 cycles_with_fill=5632 log_memory=16 memory_cells=5994 bytecode=5466 committed_words=415744 prove_s=0.030 verify_s=0.0049
+DISK label=native:2x2-d16/fixture-1 lowest_free_kb=5755640
+TIME real_s=0.04 max_rss=85131264 peak_footprint=83542472
+END label=native:2x2-d16/fixture-1 date=23:20:23 swap_pages=310294942,346770154 free_pages=103762 inactive_pages=280055 swap_used=13346.00M load_1min=29.15 disk_free_kb=5755636
+HOST page_bytes=16384 threads=4 date=2026-12-14T23:20:23Z min_free_kb=1500000
+START label=native:1x2-d16/fixture-1 date=23:20:23 swap_pages=310294942,346770154 free_pages=103618 inactive_pages=279973 swap_used=13346.00M load_1min=29.15 disk_free_kb=5755636
+NATIVE case=1x2-d16/fixture-1 rows=XOR=1219,MUL=1239,SET=336,DEREF=114,JUMP=35,SHA3=65 cycles_with_fill=4992 log_memory=16 memory_cells=4431 bytecode=4241 committed_words=409728 prove_s=0.035 verify_s=0.0049
+DISK label=native:1x2-d16/fixture-1 lowest_free_kb=5755636
+TIME real_s=0.04 max_rss=81903616 peak_footprint=80298416
+END label=native:1x2-d16/fixture-1 date=23:20:24 swap_pages=310294966,346770154 free_pages=100278 inactive_pages=290111 swap_used=13346.00M load_1min=27.46 disk_free_kb=5755628

@@ -28,6 +28,7 @@ Each folder has a README with its method, its checks and its limits. Every folde
 | [`gas/`](gas/README.md) | The frame-transaction fee model the other folders import, and a baseline: Tint's Groth16 transfer measured on Anvil, under Prague, Osaka and Amsterdam rules ([`gas/glamsterdam/`](gas/glamsterdam/README.md)). | [`estimates.json`](gas/estimates.json), [`aggregated_signature.json`](gas/aggregated_signature.json), [`receipts.jsonl`](gas/receipts.jsonl), [`glamsterdam/summary.json`](gas/glamsterdam/summary.json) | ran (Tint); estimated (model) |
 | [`leanpcs-setup/`](leanpcs-setup/README.md) | The patch to leanPCS that everything else builds on, a first experiment with a Tint-style pool spend, and a comparison of four proof runs and 96 circuit sizes. | [`comparison/results.json`](leanpcs-setup/comparison/results.json), [`comparison/rows.csv`](leanpcs-setup/comparison/rows.csv), [`results.json`](leanpcs-setup/results.json) | ran on synthetic inputs |
 | [`zero-knowledge/`](zero-knowledge/README.md) | What a hiding commitment would add to one Tint-style payment proof: bytes, prover time, verifier time and table size. | the tables in its README, [`logs/`](zero-knowledge/logs) | ran; the open proof obligations are listed |
+| [`recursion/`](recursion/README.md) | The Privacy Pools withdrawal at depths 32 and 32 and the RAILGUN 2x2 and 1x2 transfers on leanPCS's second route, a leanVM proof verified by recursion: calldata, gas, PCS claims, prover memory, and tests that bad inputs are rejected. | [`results.json`](recursion/results.json), [`logs/`](recursion/logs) | ran; every run of the second proof swapped on 16 GB, so its timings are not usable |
 
 Tint, which appears in several folders, is an experimental privacy pool ([Robert-MacWha/tint](https://github.com/Robert-MacWha/tint)). The first experiments used its note format before the three deployed protocols were rebuilt.
 
@@ -67,6 +68,7 @@ Each folder's README has the exact commands. Most folders can be checked in seco
 | `mainnet/` | `python3 -B summarize.py \| diff -u results.json -` | `measure.py` per transaction, with Foundry 1.10.1 and public RPC endpoints | About 2 minutes per transaction. |
 | `gas/` | `python3 -B model.py \| diff -u estimates.json -` and the same for `aggregated_signature.py`, `signature_size.py` and `glamsterdam/summarize.py` | `repeat.sh` and `glamsterdam/repeat-forks.sh`, with a checkout of Tint | Not recorded. |
 | `zero-knowledge/` | none; the results are logs | `scripts/build_zk.sh`, then the commands in its README | Build: a few minutes. The tamper test: under a second. The rank test at 2^22 rows: about 6 minutes. |
+| `recursion/` | `python3 -B summarize.py \| diff -u results.json -` | `reproduce.sh`, with `HEAVY=1` for the whole route | Light steps: about 5 minutes. The whole route needs about 11 GB of memory per run. |
 
 The Rust builds clone leanPCS from GitHub. `LEANPCS_SOURCE` may name a local Git mirror instead. Run one heavy job at a time on a 16 GB machine.
 

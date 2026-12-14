@@ -1,0 +1,19 @@
+HOST page_bytes=16384 threads=4 date=2026-12-14T22:31:33Z min_free_kb=2621440
+START label=stage1-real_end_to_end-128 date=22:31:33 swap_pages=309052781,344627240 free_pages=3696 inactive_pages=248486 swap_used=12015.44M load_1min=13.40 disk_free_kb=6905756
+
+running 1 test
+keccak128_rec4 × D16v: compiled, adapted, checked in 1.6 s (the compile, which a proof's witness needs, 1.01 s); peak RSS 1.57 GB
+setup committed in 1.9 s
+WATCHDOG label=stage1-real_end_to_end-128 free disk 2523152 kB is below 2621440 kB: stopping the run
+      0.22 s  W: transform, commit
+      0.71 s  h, P on V_m, their coefficients
+      1.96 s  q, q_P on the extension coset, their coefficients
+     14.24 s  Q: table, commit
+     10.39 s  t: the values
+measure.sh: line 60: 73487 Terminated: 15          /usr/bin/time -l "$@" 2> "$stderr"
+DISK label=stage1-real_end_to_end-128 lowest_free_kb=2523152
+STDERR <jemalloc>: No THP support: thp:always
+STDERR time: command terminated abnormally
+TIME real_s=40.86 max_rss=3690233856 peak_footprint=9843007096
+FAILED label=stage1-real_end_to_end-128 status=143
+END label=stage1-real_end_to_end-128 date=22:32:15 swap_pages=309162468,345073840 free_pages=363507 inactive_pages=111846 swap_used=16476.19M load_1min=18.09 disk_free_kb=1611512

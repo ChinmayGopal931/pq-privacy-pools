@@ -1,0 +1,61 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling libc v0.2.191
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling cfg-if v1.0.5
+   Compiling getrandom v0.3.4
+   Compiling zerocopy v0.8.63
+   Compiling syn v3.0.9
+   Compiling serde_core v1.0.229
+   Compiling once_cell v1.21.4
+   Compiling tracing-core v0.1.36
+   Compiling syn v2.0.119
+   Compiling rand_core v0.9.5
+   Compiling serde v1.0.229
+   Compiling ppv-lite86 v0.2.21
+   Compiling serde_derive v1.0.229
+   Compiling rand_chacha v0.9.0
+   Compiling pin-project-lite v0.2.17
+   Compiling rand v0.9.5
+   Compiling parallel v0.1.0 (<work>/circuits-tree/crates/vendor/leanvm-c445e3d5/parallel)
+   Compiling tracing-attributes v0.1.31
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling cc v1.10.0
+   Compiling typenum v1.20.1
+   Compiling tracing v0.1.44
+   Compiling regex-syntax v0.8.11
+   Compiling tikv-jemalloc-sys v0.7.1+5.3.1-0-g81034ce1f1373e37dc865038e1bc8eeecf559ce8
+   Compiling hybrid-array v0.4.15
+   Compiling regex-automata v0.4.18
+   Compiling thiserror v2.0.21
+   Compiling log v0.4.35
+   Compiling lazy_static v1.5.1
+   Compiling sharded-slab v0.1.7
+   Compiling tracing-log v0.2.0
+   Compiling primitives v0.1.0 (<work>/circuits-tree/crates/vendor/leanvm-c445e3d5/primitives)
+   Compiling fiat_shamir v0.1.0 (<work>/circuits-tree/crates/vendor/leanvm-c445e3d5/fiat_shamir)
+   Compiling matchers v0.2.0
+   Compiling thiserror-impl v2.0.21
+   Compiling thread_local v1.1.10
+   Compiling smallvec v1.16.4
+   Compiling nu-ansi-term v0.50.3
+   Compiling tracing-subscriber v0.3.23
+   Compiling pcs v0.1.0 (<work>/circuits-tree/crates/vendor/leanvm-c445e3d5/pcs)
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling cpufeatures v0.3.1
+   Compiling ansi_term v0.12.1
+   Compiling const-oid v0.10.2
+   Compiling verifier v0.1.0 (<work>/circuits-tree/crates/vendor/leanvm-c445e3d5/verifier)
+   Compiling evm_link v0.1.0 (<work>/circuits-tree/crates/evm_link)
+   Compiling pcs_claim v0.1.0 (<work>/circuits-tree/crates/pcs_claim)
+   Compiling digest v0.11.3
+   Compiling tracing-forest v0.3.1
+   Compiling keccak v0.2.2
+   Compiling skew-mmr v0.1.0 (https://github.com/Robert-MacWha/skew-mmr?rev=828dacc363dd1d9126c7b0f0c70217fc7ecaff9a#828dacc3)
+   Compiling quotient v0.1.0 (<work>/circuits-tree/crates/membership/quotient)
+   Compiling sha3 v0.11.0
+   Compiling tikv-jemallocator v0.7.0
+   Compiling bench v0.1.0 (<work>/circuits-tree/crates/vendor/leanvm-c445e3d5/bench)
+    Finished `release` profile [optimized] target(s) in 54.74s
