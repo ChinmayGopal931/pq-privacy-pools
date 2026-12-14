@@ -1,4 +1,4 @@
-// Tint spike (not part of leanPCS): plain openings of random tables, as proxies for what a zero-knowledge payment
+// pq-privacy-pools (not part of leanPCS): plain openings of random tables, as proxies for what a zero-knowledge payment
 // proof would add. Synthetic data only. Byte accounting as `opening_bytes` in compare_payments.rs.
 //
 // Usage: zk_proxy_open <n> <nonzero lanes> <trials> [zero-last-coordinate]

@@ -1,7 +1,8 @@
 #!/bin/sh
-# Reproduces docs/whir-leanpcs-spike.md. Clones leanPCS at a pinned commit into $1 (default ./target/leanPCS),
+# Reproduces the first experiment (README.md in this folder). Clones leanPCS at a pinned commit into $1 (default
+# ./target/leanPCS; LEANPCS_SOURCE may name a local Git mirror),
 # applies leanpcs.patch (registers the Tint module and benchmark, adds the skew-mmr dependency, and raises the
-# prototype's size limit from 2^22 to 2^23 rows), copies this spike's overlay into it, and runs:
+# prototype's size limit from 2^22 to 2^23 rows), copies this folder's overlay into it, and runs:
 #   1. leanPCS's own Keccak-256 Merkle membership benchmark and gas report (the baseline the EIP draft quotes);
 #   2. the Tint circuit's tests (agreement with the native statement and with skew-mmr's proofs, forged paths, split
 #      spends) and its row counts;
@@ -9,8 +10,8 @@
 #      input and a balance proof).
 # A shape is inputs,outputs,withdrawals,depth (a Keccak Merkle tree) or inputs,outputs,withdrawals,mmr (Tint's
 # skew-MMR, 42 deep). leanPCS is third-party draft code ("expect slop"); read it before running. Needs a Rust toolchain
-# (edition 2024), network access for the skew-mmr git dependency, and about 5 GiB of free memory (about 10 GiB for
-# the 2^23-row skew-MMR proofs).
+# (edition 2024), Foundry (FORGE, default forge), network access for the skew-mmr sources, and about 5 GiB of free
+# memory (about 10 GiB for the 2^23-row skew-MMR proofs).
 set -eu
 
 here=$(cd "$(dirname "$0")" && pwd)
@@ -21,14 +22,20 @@ split_shapes=${SPLIT_SHAPES:-"5,5,2,mmr"}
 export RUSTFLAGS="${RUSTFLAGS:--C target-cpu=native}"
 
 if [ ! -d "$dir/.git" ]; then
-    git clone -q https://github.com/TomWambsgans/leanPCS "$dir"
+    git clone -q "${LEANPCS_SOURCE:-https://github.com/TomWambsgans/leanPCS}" "$dir"
 fi
 git -C "$dir" checkout -q -- .
 git -C "$dir" checkout -q "$commit"
 git -C "$dir" apply "$here/leanpcs.patch"
 cp -R "$here/overlay/." "$dir/"
-# The end-to-end pool (needs Foundry): its bytecode goes where tint_pool.rs reads it.
-(cd "$here/pool" && FOUNDRY_DISABLE_NIGHTLY_WARNING=1 forge build --offline >/dev/null)
+# The end-to-end pool (needs Foundry): its bytecode goes where tint_pool.rs reads it. It imports skew-mmr at the
+# commit Tint pins, cloned into pool/dependencies (ignored by Git).
+skew="$here/pool/dependencies/skew-mmr"
+if [ ! -d "$skew/.git" ]; then
+    git clone -q "${SKEW_MMR_SOURCE:-https://github.com/Robert-MacWha/skew-mmr.git}" "$skew"
+fi
+git -C "$skew" checkout -q 828dacc363dd1d9126c7b0f0c70217fc7ecaff9a
+(cd "$here/pool" && FOUNDRY_DISABLE_NIGHTLY_WARNING=1 "${FORGE:-forge}" build >/dev/null)
 mkdir -p "$dir/crates/membership/evm/tests/pool"
 for n in TintLean MockToken; do
     python3 -I -c "import json,sys; print(json.load(open(sys.argv[1]))['bytecode']['object'])" \

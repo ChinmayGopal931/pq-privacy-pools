@@ -3,7 +3,7 @@ one JSON record per measured transaction.
 
 Usage: python3 -I run_railgun.py WORK_DIR OUT_DIR [fork ...]
 WORK_DIR holds the pinned upstream clone (up/railgun-contract), node_modules (deps/railgun/node_modules) and build
-output; OUT_DIR is ports/railgun/raw. See ../README.md.
+output; OUT_DIR is contracts/railgun/raw. See ../README.md.
 """
 import json
 import os

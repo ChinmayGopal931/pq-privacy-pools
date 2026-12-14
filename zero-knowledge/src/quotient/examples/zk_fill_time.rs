@@ -1,4 +1,4 @@
-// Tint spike: the reads-zero filler's own cost at the target size (T's kind-0 half, 8 n words, n = 2^24).
+// pq-privacy-pools: the reads-zero filler's own cost at the target size (T's kind-0 half, 8 n words, n = 2^24).
 use primitives::field::F64;
 use quotient::zk::fill_quotient_lanes;
 

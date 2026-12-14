@@ -1,13 +1,13 @@
 # Reproducing the gas comparison
 
-The [forum draft](../../../docs/ethresearch-post-draft.md) and [technical report](../../../docs/whir-leanpcs-spike.md) compare a valid local Groth16 transfer with a model of proposed frame transactions. The model does not execute leanPCS transactions or implement zero knowledge.
+This folder compares a valid local Groth16 transfer in Tint with a model of proposed frame transactions. The model does not execute leanPCS transactions or implement zero knowledge.
 
 ## Check the tables using Python 3.10 or newer
 
 Run these commands in this directory. The calculations use the standard library.
 
 ```sh
-python3 -B ../comparison/summarize.py | diff -u ../comparison/results.json -
+python3 -B ../leanpcs-setup/comparison/summarize.py | diff -u ../leanpcs-setup/comparison/results.json -
 python3 -B model.py | diff -u estimates.json -
 ```
 
@@ -15,7 +15,7 @@ The first check rebuilds the earlier reduction data. The second uses those data 
 
 ## Repeat the local Groth16 measurements
 
-Use a separate checkout of [Tint at df22f29d](https://github.com/ChinmayGopal931/tint/tree/df22f29df014eb61a83634a23de1dc9b3ad78c66) and a working local Rust, Foundry and Just installation. Build the Solidity artifacts in that checkout with the repository’s [build instructions](https://github.com/ChinmayGopal931/tint/blob/df22f29df014eb61a83634a23de1dc9b3ad78c66/justfile). In the commands below, TINT points to that checkout and GAS to this directory. Skip the build if the matching artifacts already exist.
+Use a separate checkout of [Tint at df22f29d](https://github.com/ChinmayGopal931/tint/tree/df22f29df014eb61a83634a23de1dc9b3ad78c66) and a working local Rust, Foundry and Just installation. That commit is on the fork `ChinmayGopal931/tint`, not on upstream Tint, so clone the fork: `git clone https://github.com/ChinmayGopal931/tint.git` and `git -C tint checkout df22f29df014eb61a83634a23de1dc9b3ad78c66`. This repository does not need to sit inside that checkout; the scripts take its path as their first argument. Build the Solidity artifacts in that checkout with the repository’s [build instructions](https://github.com/ChinmayGopal931/tint/blob/df22f29df014eb61a83634a23de1dc9b3ad78c66/justfile). In the commands below, TINT points to that checkout and GAS to this directory. Skip the build if the matching artifacts already exist.
 
 ```sh
 GAS="$PWD"

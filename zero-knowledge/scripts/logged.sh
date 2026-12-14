@@ -1,6 +1,6 @@
 #!/bin/sh
 # Run one command with the system's swap counters (pages) and free memory recorded before and after, as
-# ../comparison/measure.sh records them. Usage: logged.sh <label> <command...>
+# ../../leanpcs-setup/comparison/measure.sh records them. Usage: logged.sh <label> <command...>
 set -eu
 label=${1:?label}
 shift

@@ -1,4 +1,4 @@
-// Tint spike (not part of leanPCS): Tint's join-split spend statement, with Keccak-256 in place of Poseidon2,
+// pq-privacy-pools (not part of leanPCS): Tint's join-split spend statement, with Keccak-256 in place of Poseidon2,
 // written on leanPCS's one-gate binary circuit builder (`crate::circuit::Builder`). Research code, not audited.
 //! A Tint spend as a χ-gate circuit.
 //!
@@ -60,7 +60,7 @@ const FINISH_ROWS: usize = 1024;
 /// How an input proves its note exists.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Acc {
-    /// A binary Keccak Merkle tree of `depth` levels (the first spike's stand-in).
+    /// A binary Keccak Merkle tree of `depth` levels (the first experiment's stand-in).
     Merkle,
     /// Tint's skew-MMR, with a frontier of `depth` roots and paths of up to `depth` steps.
     SkewMmr,

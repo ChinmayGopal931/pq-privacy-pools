@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Draws the spike's figures from results.json into docs/img/ (SVG and PNG).
+"""Draws the first experiment's two figures from results.json into a directory (SVG and PNG).
 
-    python3 spikes/whir-leanpcs/charts.py
+    python3 leanpcs-setup/charts.py [OUTPUT_DIR]    # default: img/ beside this file, ignored by Git
 
 Every number comes from results.json, which records where each one was measured or reported.
 """
 import json
 import pathlib
+import sys
 
 import matplotlib
 
@@ -15,7 +16,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator  # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parent
-OUT = HERE.parent.parent / "docs" / "img"
+OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "img"
 
 # Light-mode tokens (a validated accent, recessive chrome, text inks).
 ACCENT = "#257de0"
@@ -77,8 +78,8 @@ def gas_chart(routes, path):
     chrome(ax, "x")
     ax.set_title("Gas to verify post-quantum (hash-based) spend proofs on Ethereum, log scale",
                  loc="left", color=INK, fontsize=10.5, pad=18)
-    ax.text(0, -0.2, "Sources and accounting differ: see the table in docs/whir-leanpcs-spike.md.\n"
-            "Blue: this spike, on the leanPCS prototype. Groth16 over BN254 shown for scale.",
+    ax.text(0, -0.2, "Sources and accounting differ: see the source of each bar in leanpcs-setup/results.json.\n"
+            "Blue: this work, on the leanPCS prototype. Groth16 over BN254 shown for scale.",
             color=INK2, fontsize=7.5, ha="left", va="top", transform=ax.transAxes)
     fig.tight_layout()
     for ext in ("svg", "png"):

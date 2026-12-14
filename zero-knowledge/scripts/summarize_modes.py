@@ -3,7 +3,7 @@
     python3 summarize_modes.py <log> [<log> ...]
 
 A trial "swapped" if the system's swap-out counter moved during its process (pages of 16 KiB). Swap-ins are
-reported too; both counters are system-wide, as in ../../comparison/measure.sh.
+reported too; both counters are system-wide, as in ../../leanpcs-setup/comparison/measure.sh.
 """
 import re
 import statistics

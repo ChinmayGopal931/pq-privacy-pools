@@ -1,5 +1,5 @@
 {
-  "_note": "Inputs for charts.py. 'measured' rows are this spike's (leanPCS 38432076 + leanpcs.patch, Apple M1 Pro 16 GB); others cite their source.",
+  "_note": "Inputs for charts.py. 'measured' rows are this experiment's (leanPCS 38432076 + leanpcs.patch, Apple M1 Pro 16 GB); others cite their source.",
   "verification_gas": [
     {
       "label": "Groth16 verify call, Tint today (BN254)",

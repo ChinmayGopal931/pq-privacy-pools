@@ -1,6 +1,6 @@
 # Gas of three deployed privacy protocols, as mined and under Amsterdam
 
-This directory measures what a private transaction costs in Tornado Cash, RAILGUN and Privacy Pools. The numbers come from 23 mainnet transactions and from replays of the same calls under the Amsterdam rules, the execution-layer part of Glamsterdam. The measured numbers are then given to the frame-transaction model in [../model.py](../model.py) and [../aggregated_signature.py](../aggregated_signature.py).
+This directory measures what a private transaction costs in Tornado Cash, RAILGUN and Privacy Pools. The numbers come from 23 mainnet transactions and from replays of the same calls under the Amsterdam rules, the execution-layer part of Glamsterdam. The measured numbers are then given to the frame-transaction model in [../gas/model.py](../gas/model.py) and [../gas/aggregated_signature.py](../gas/aggregated_signature.py).
 
 The measurements were made on 2026-12-14 on mainnet blocks 26,610,341 to 26,630,340. Today's rules are taken to be Osaka: local replays under `--hardfork osaka` reproduced the mined gas of all 23 transactions exactly.
 
@@ -47,7 +47,7 @@ The scan covers 20,000 blocks, a little under three days.
 
 **Control.** Anvil 1.10.1 forks mainnet at the parent block with `--hardfork osaka`. The block's coinbase, base fee and timestamp are set to those of the mined block. The same call is sent from the same sender by impersonation, with the same target, calldata, value, fee fields and access list. In all 23 cases the receipt gas, the logs and the gas of every call frame equal those of the mined transaction, and the count of new slots equals the mined state diff. The call is replayed once with the mined gas limit and once with 5,000,000. The gas used is the same.
 
-**Amsterdam.** A second fork of the same block runs with `--hardfork amsterdam` and a gas limit of 5,000,000. The receipt has no state-gas field, so state gas is read from the step trace, as [../glamsterdam/README.md](../glamsterdam/README.md) describes. Anvil repeats a callee's state gas on the caller's call step. A call step is therefore credited only with what it reports beyond the steps inside it. That leaves 97,920 on each SSTORE that fills an empty slot and 183,600 on a call that sends ETH to an account that did not exist.
+**Amsterdam.** A second fork of the same block runs with `--hardfork amsterdam` and a gas limit of 5,000,000. The receipt has no state-gas field, so state gas is read from the step trace, as [../gas/glamsterdam/README.md](../gas/glamsterdam/README.md) describes. Anvil repeats a callee's state gas on the caller's call step. A call step is therefore credited only with what it reports beyond the steps inside it. That leaves 97,920 on each SSTORE that fills an empty slot and 183,600 on a call that sends ETH to an account that did not exist.
 
 The Amsterdam receipt is split into these parts:
 
@@ -91,7 +91,7 @@ Nothing here executes a frame transaction. The six figures per transaction are w
 - `verify`: the verifier figure for the Groth16 cases, and 16,013 for the leanPCS cases, a placeholder for one leanPCS proof check;
 - `common`: everything else in the Amsterdam replay.
 
-The drafts and the layout are those described in [../README.md](../README.md). Four things should be kept in mind.
+The drafts and the layout are those described in [../gas/README.md](../gas/README.md). Four things should be kept in mind.
 
 - The leanPCS cases keep the measured calldata. They assume the new proof data takes the room of the Groth16 proof.
 - Everything else is what each protocol does today. It includes work that a redesign might drop, such as the relayer registry for Tornado Cash.
@@ -145,4 +145,4 @@ A repeat rewrites the file in `raw/` with the same contents, apart from the list
 
 To choose transactions again, run `find_txs.py`, then `prescreen.py`, then edit `selection.json`. `check_addresses.py` repeats the on-chain checks of the addresses. These three need `CAST` only.
 
-The Anvil binary used here has SHA-256 `b4174d45a2726ed04e90043277581f02849758c502f447bffe60190e8b70a056`, the same binary as in [../glamsterdam/README.md](../glamsterdam/README.md).
+The Anvil binary used here has SHA-256 `b4174d45a2726ed04e90043277581f02849758c502f447bffe60190e8b70a056`, the same binary as in [../gas/glamsterdam/README.md](../gas/glamsterdam/README.md).

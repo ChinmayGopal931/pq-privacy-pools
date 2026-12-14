@@ -184,7 +184,7 @@ def main():
     result = dict(
         pins=PINS,
         placeholder=dict(leanpcs_check_execution=PLACEHOLDER, transcript_bytes=frames.PCS_TRANSCRIPT,
-                         source="../comparison/results.json, case 'change' (a Tint spend, 2^23 rows): execution_gas_sum "
+                         source="../leanpcs-setup/comparison/results.json, case 'change' (a Tint spend, 2^23 rows): execution_gas_sum "
                                 "16,013 and reduction calldata 273 bytes (208 of proof, 64 of statement, 1 frame index)"),
         tables=table,
         groth16_line=groth16_line(groups),

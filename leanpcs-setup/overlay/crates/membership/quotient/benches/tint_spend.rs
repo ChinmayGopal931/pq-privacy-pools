@@ -1,4 +1,4 @@
-// Tint spike (not part of leanPCS). Modeled on leanPCS's `benches/membership.rs` (MIT OR Apache-2.0).
+// pq-privacy-pools (not part of leanPCS). Modeled on leanPCS's `benches/membership.rs` (MIT OR Apache-2.0).
 //! Tint spend proofs (`quotient::tint`), timed stage by stage, with their sizes and the prover's peak memory.
 //!
 //! `TINT_SHAPE=inputs,outputs,withdrawals,depth|mmr cargo bench -p quotient --bench tint_spend` (default `1,1,0,30`).

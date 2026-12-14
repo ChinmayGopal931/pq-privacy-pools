@@ -2,12 +2,13 @@
 
 Target case throughout: one input, two outputs, binary Keccak Merkle depth 28 (`1,2,0,28`), 4,112,462 rows, a
 `2^22`-row circuit, so `m = 24`: the witness table `W` and the wiring at `n = 24` variables, the quotient table `T`
-at `n = 28`. leanPCS pinned at `053995903ac65b735b85cfc891de23bec009efa4`, with `../leanpcs.patch` and `../overlay`
-as `../comparison/build.sh` applies them. Synthetic data only. Machine: 16 GB M1 Pro, macOS 26.7.2, Rust 1.99.1,
+at `n = 28`. leanPCS pinned at `053995903ac65b735b85cfc891de23bec009efa4`, with `../leanpcs-setup/leanpcs.patch` and
+`../leanpcs-setup/overlay` as `../leanpcs-setup/comparison/build.sh` applies them. Synthetic data only. Machine: 16 GB M1 Pro, macOS 26.7.2, Rust 1.99.1,
 `RUSTFLAGS="-C target-cpu=native"`, `LEANVM_NUM_THREADS=4`.
 
 Nothing here is zero knowledge, secure or post-quantum. Each statement is marked **ran** (verified by running
-code), **read** (read in code or text) or **inferred**.
+code), **read** (read in code or text) or **inferred**. "The October design" below is the hiding commitment
+described in leanVM's `riscv-exploration` branch at `06e5c9cd`; section C names the files.
 
 ## Summary
 
@@ -141,7 +142,7 @@ For `W` this stays inside the certified range (`n = 25`). **Measured proxy (ran*
 zero commit in 136 ms and open in 210 ms, 296,616 B: **+12 kB, +40 ms commit, +92 ms opening** for `W`'s random group.
 
 For `T`, `n = 29` is **outside upstream's certified range**. What the `n ≤ 28` limit depends on (**read**): leanVM
-`c445e3d5`'s `MAX_STACKED_LOG = 28` and its tabulated query counts (`verifier/src/whir.rs`, which the article's patch
+`c445e3d5`'s `MAX_STACKED_LOG = 28` and its tabulated query counts (`verifier/src/whir.rs`, which `leanpcs.patch`
 extends by one entry derived with leanVM's own `config_for_rate`); `pcs_claim::MAX_VARIABLES = 28`; and, the part
 that cannot be patched, leanerVM's certified parameters (`Params/Deployed.lean`, `certTable`; `formal/WhirBridge`'s
 `LargeParams` for 24 to 28) whose level-0 list sizes `L` (3,564 at `n = 28`) feed both the opening's soundness and the
@@ -149,16 +150,16 @@ out-of-domain binding bound `C(L, 2)·n/2^192`. The EIP's `MAX_PCS_VARIABLES = 3
 certification limit, not a format limit.
 
 **Consequence for the capacity table if zero knowledge costs `T` one variable** (and the 28-variable limit holds):
-`T` has `m + 5 ≤ 28` variables, so `m ≤ 23`, at most `2^21` rows. From `../comparison/rows.csv` (rows `≤ 2^21`; each
+`T` has `m + 5 ≤ 28` variables, so `m ≤ 23`, at most `2^21` rows. From `../leanpcs-setup/comparison/rows.csv` (rows `≤ 2^21`; each
 also fits `circuit_of`'s 504-row margin):
 
-| payment | deepest tree in `2^22` rows (article) | deepest tree in `2^21` rows |
+| payment | deepest tree in `2^22` rows | deepest tree in `2^21` rows |
 |---|---:|---:|
 | one input, one output | 30 (4,109,303 rows) | **12** (2,054,783) |
 | one input, two outputs | 28 (4,112,462) | **10** (2,057,942) |
 | two inputs, two outputs | 12 (4,111,305) | **3** (2,056,785) |
 
-Kept at `2^22` rows instead, `T` needs 29 variables: the same certification gap as the article's `2^23`-row extension.
+Kept at `2^22` rows instead, `T` needs 29 variables: the same certification gap as `leanpcs.patch`'s `2^23`-row extension.
 
 ### Placement (ii): inside `T`'s all-zero limb-3 lanes
 
@@ -383,7 +384,7 @@ None of these is discharged here. An implementation passing its tests establishe
    `logs/C-padded-queries.txt` are leanVM's own uncertified search at that rate. leanerVM certifies the unpadded code
    only (`certTable`, `n` = 15 to 28), and the out-of-domain binding bound `C(L, 2) n / 2^192` uses its certified
    list sizes.
-4. **29 variables.** Placement (i) for `T` (and the article's `2^23` rows) needs `n = 29`, outside every binding and
+4. **29 variables.** Placement (i) for `T` (and `leanpcs.patch`'s `2^23` rows) needs `n = 29`, outside every binding and
    soundness certificate.
 5. **One-time pads and the outer proof**: not built, not analysed for leanPCS. That the record would be linear only
    is a reading of `verify_whir`. The key commitment's own list factor (leanVM's annex squares the list factor of every
@@ -398,14 +399,17 @@ None of these is discharged here. An implementation passing its tests establishe
    level 1's root. That is before the level-0 queries, which soundness needs. The October design sends it right after
    the last lane challenge. A specification would have to fix one.
 
-## Corrections to the brief's "already established" list
+## Corrections to earlier assumptions
+
+These experiments started from a list of facts taken as already established. Two items of that list were wrong or
+incomplete.
 
 - Item 6, `T`'s zero lanes (**ran**): there are 24, not 15. The 15 limb-3 lanes (25 to 31 and 56 to 63; lane 24 holds
   the slack words) are joined by 9 lanes of the blinding's digit-1 slots (37 to 39, 45 to 47, 53 to 55), whose
   polynomial `B_1` has only three coefficients. A filler can still use the limb-3 lanes of kind 1 (60 to 63, partners
   36 to 39 and 44 to 47) in the reads-zero pattern, since the pattern leaves `B_1` as read unchanged. "At least 15"
   was right.
-- Item 1, "the protocol's own masking is already in the article's row counts": the 16 random rows are (the counts
+- Item 1, "the protocol's own masking is already in the row counts": the 16 random rows are (the counts
   include them); the blinding of `h` (three coefficients a limb in `T`'s digit-1 slots) and the four slack words (in
   `T`'s limb 3) take no rows at all.
 - Everything else in the list matched what I read or ran: the hypothesis `PcsZeroKnowledge`, the pinned checkout,
@@ -414,20 +418,20 @@ None of these is discharged here. An implementation passing its tests establishe
 
 ## Files and reproduction
 
-- `zk.patch`: everything below, on top of the checkout `../comparison/build.sh` makes (leanPCS at `05399590`,
-  `../leanpcs.patch`, `../overlay`, the two comparison examples, the `bench` dev-dependency). It touches the vendored
+- `zk.patch`: everything below, on top of the checkout `../leanpcs-setup/comparison/build.sh` makes (leanPCS at `05399590`,
+  `../leanpcs-setup/leanpcs.patch`, `../leanpcs-setup/overlay`, the two comparison examples, the `bench` dev-dependency). It touches the vendored
   `pcs` (the encoder's pad hook, the padded commitment, the opening's padding) and `verifier` (`verify_whir_padded`),
   `pcs_claim` (`commit_padded`, `verify_claim_padded`) and `quotient` (`zk.rs`: the filler and the switches;
   `protocol.rs`: the hooks; `opening.rs`; the tests in `zk_payment.rs`; the examples `zk_dissect`, `zk_proxy_open`,
-  `zk_fill_time`, `zk_padding_cost`). Every changed spot says "Tint spike". Copies of the new files are in `src/`.
+  `zk_fill_time`, `zk_padding_cost`). Every changed spot says "pq-privacy-pools". Copies of the new files are in `src/`.
   The switch `TINT_ZK_MODE` is `plain` (the default), `fill` or `hiding`. In plain mode the patched binary
-  reproduces `../comparison/runs.txt` exactly for `membership` and `withdrawal`, fixture 1: all three opening sizes,
+  reproduces `../leanpcs-setup/comparison/runs.txt` exactly for `membership` and `withdrawal`, fixture 1: all three opening sizes,
   calldata, frame, claims and EVM execution (**ran**, `logs/E7-plain-mode-matches-runs-txt.log`).
 - `scripts/build_zk.sh <dir>`: makes that checkout in a new subdirectory of `<dir>`, applies `zk.patch`, builds, and
   prints the checkout's path (`LEANPCS_SOURCE` may name a local mirror). Checked from scratch:
   `logs/E6-fresh-build-smoke.log`.
 - `scripts/`: `logged.sh` (a command with swap counters), `measure_modes.sh` and `measure_rounds.sh` (one case per
-  process, as `../comparison/measure.sh`), `summarize_modes.py`, `padded_queries.py`.
+  process, as `../leanpcs-setup/comparison/measure.sh`), `summarize_modes.py`, `padded_queries.py`.
 
 In the checkout, with `RUSTFLAGS="-C target-cpu=native" LEANVM_NUM_THREADS=4`:
 

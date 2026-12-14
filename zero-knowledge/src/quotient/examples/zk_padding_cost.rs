@@ -1,4 +1,4 @@
-// Tint spike (not part of leanPCS): the hiding commitment's own cost, isolated from the rest of the proof. Commit,
+// pq-privacy-pools (not part of leanPCS): the hiding commitment's own cost, isolated from the rest of the proof. Commit,
 // open and verify one table shaped as the payment's `W` (64 dense lanes, n = 24) or `T` (n = 28, the 44 nonzero
 // lanes of section D's filled layout among 56 kept), plain or padded (`pcs_claim::commit_padded`, `npad = nq0 + 2`).
 // Synthetic data only.

@@ -3084,7 +3084,7 @@
  },
  "placeholder": {
   "leanpcs_check_execution": 16013,
-  "source": "../comparison/results.json, case 'change' (a Tint spend, 2^23 rows): execution_gas_sum 16,013 and reduction calldata 273 bytes (208 of proof, 64 of statement, 1 frame index)",
+  "source": "../leanpcs-setup/comparison/results.json, case 'change' (a Tint spend, 2^23 rows): execution_gas_sum 16,013 and reduction calldata 273 bytes (208 of proof, 64 of statement, 1 frame index)",
   "transcript_bytes": 208
  },
  "poseidon_forum_check": [

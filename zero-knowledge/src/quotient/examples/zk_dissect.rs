@@ -1,5 +1,5 @@
-// Tint spike (not part of leanPCS): what a plain opening of the payment proof carries, by message type.
-// Synthetic data only. Byte accounting as `opening_bytes` in spikes/whir-leanpcs/comparison/compare_payments.rs
+// pq-privacy-pools (not part of leanPCS): what a plain opening of the payment proof carries, by message type.
+// Synthetic data only. Byte accounting as `opening_bytes` in leanpcs-setup/comparison/compare_payments.rs
 // (leanPCS's upstream membership benchmark): 24 B a stream scalar, 32 B a sibling hash, 8 B a row word.
 //
 // Usage: zk_dissect [shape] [fixture]   (default 1,2,0,28 and 1)

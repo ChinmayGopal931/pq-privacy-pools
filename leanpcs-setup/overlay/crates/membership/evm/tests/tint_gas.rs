@@ -1,4 +1,4 @@
-// Tint spike (not part of leanPCS). Modeled on `evm::quotient::tests::gas_report` (MIT OR Apache-2.0).
+// pq-privacy-pools (not part of leanPCS). Modeled on `evm::quotient::tests::gas_report` (MIT OR Apache-2.0).
 //! The leanPCS verifier contract, deployed for the Tint spend circuits (`quotient::tint`), verifying real proofs.
 //!
 //! `TINT_SHAPE=1,1,0,30 cargo test --release -p evm --test tint_gas -- --ignored --nocapture`

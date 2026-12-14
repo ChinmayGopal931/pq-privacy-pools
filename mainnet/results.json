@@ -1,7 +1,7 @@
 {
  "labels": {
   "ran": "addresses checks, scan, every field under transactions[].mined, .control, .amsterdam, .amsterdam_minus_control and the railgun fields: read from a public endpoint or produced by a local Anvil 1.10.1 replay",
-  "estimate": "transactions[].frame_estimates and medians_by_kind[].frame_estimates: computed by ../model.py and ../aggregated_signature.py from draft rules; nothing executes them",
+  "estimate": "transactions[].frame_estimates and medians_by_kind[].frame_estimates: computed by ../gas/model.py and ../gas/aggregated_signature.py from draft rules; nothing executes them",
   "read": "addresses (from the projects' repositories) and constants_read_from_drafts",
   "inferred": "transactions[].mempool_budget: arithmetic on measured gas and draft constants"
  },

@@ -1,10 +1,11 @@
 #!/bin/sh
 # Build the zero-knowledge experiments in a new subdirectory of the directory given: the checkout
-# ../../comparison/build.sh makes (leanPCS at 0539959, ../../leanpcs.patch, ../../overlay, the comparison examples),
+# ../../leanpcs-setup/comparison/build.sh makes (leanPCS at 0539959, ../../leanpcs-setup/leanpcs.patch,
+# ../../leanpcs-setup/overlay, the comparison examples),
 # then ../zk.patch on top. Prints the checkout's path. A local Git mirror can be given in LEANPCS_SOURCE.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
-comparison="$here/../../comparison"
+comparison="$here/../../leanpcs-setup/comparison"
 pin=053995903ac65b735b85cfc891de23bec009efa4
 base=${1:-${TMPDIR:-/tmp}}
 work=$(mktemp -d "$base/zk-leanpcs.XXXXXXXX")

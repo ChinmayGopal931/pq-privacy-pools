@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-/// Tint spike: the smallest ERC-20 transfer path (balances and a Transfer event), for the pool's withdrawals.
+/// pq-privacy-pools: the smallest ERC-20 transfer path (balances and a Transfer event), for the pool's withdrawals.
 contract MockToken {
     mapping(address => uint256) public balanceOf;
 

@@ -341,7 +341,7 @@ def main():
             cases[case] = summarize_case(case, rows, by_case.get(case, []))
     result = {
         "sources": {
-            "leanPCS": "leanEthereum/leanPCS 053995903ac65b735b85cfc891de23bec009efa4, with ../leanpcs.patch and ../overlay as ../comparison/build.sh applies them, then pools.patch and overlay",
+            "leanPCS": "leanEthereum/leanPCS 053995903ac65b735b85cfc891de23bec009efa4, with ../leanpcs-setup/leanpcs.patch and ../leanpcs-setup/overlay as ../leanpcs-setup/comparison/build.sh applies them, then pools.patch and overlay",
             "tornado": "tornadocash/tornado-core 1ef6a263ac6a0e476d063fcb269a9df65a1bd56a",
             "railgun_circuits": "Railgun-Privacy/circuits-v2 0aa2d13763a9fcfbb7b7ea9c02e004e71f1394bb",
             "railgun_contract": "Railgun-Privacy/contract 36bcf5ed7cf94bfafb6e1a303e1832c769c16780",

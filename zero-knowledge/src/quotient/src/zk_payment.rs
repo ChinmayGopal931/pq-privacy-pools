@@ -1,4 +1,4 @@
-// Tint spike (not part of leanPCS): upstream's `hiding::check_uniform` (crates/membership/quotient/src/hiding.rs at
+// pq-privacy-pools (not part of leanPCS): upstream's `hiding::check_uniform` (crates/membership/quotient/src/hiding.rs at
 // 0539959, MIT OR Apache-2.0) run on the Tint payment circuit of `crate::tint`, reporting the ranks it measures
 // instead of only asserting them. Research code; synthetic data only.
 //! The rank conditions of `docs/membership/PROTOCOL.md` ("Zero knowledge") on the payment circuit.

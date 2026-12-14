@@ -108,7 +108,7 @@ def fixed_point(c):
         q = nq
 
 
-# leanPCS's tabulated level-0 counts at rate 1/2 (verifier/src/whir.rs WHIR_QUERIES, the spike's n = 29 entry
+# leanPCS's tabulated level-0 counts at rate 1/2 (verifier/src/whir.rs WHIR_QUERIES, leanpcs.patch's n = 29 entry
 # included), to check the replica first.
 TABLE = {15: 222, 16: 223, 17: 223, 18: 223, 19: 223, 20: 223, 21: 223, 22: 224, 23: 224, 24: 224, 25: 224,
          26: 224, 27: 225, 28: 225, 29: 225}

@@ -7,7 +7,7 @@ interface ITransfer {
     function transfer(address to, uint256 amount) external returns (bool);
 }
 
-/// Tint spike, research code (not Tint.sol): a Keccak-note pool whose spends are verified through leanPCS's generated
+/// pq-privacy-pools, research code (not Tint.sol): a Keccak-note pool whose spends are verified through leanPCS's generated
 /// verifiers. It keeps Tint's accumulator (`SkewMmrWithHistory`, 42 deep, with its default Keccak hash) and its
 /// frontier check, and computes the statements `quotient::tint` proves (`Spend::digest_preimage`). A deposit appends
 /// the commitment it is given; a real pool would compute it from the asset, the amount and a partial commitment.

@@ -4,8 +4,8 @@ index 00000000..56390573
 --- /dev/null
 +++ b/crates/membership/quotient/examples/zk_dissect.rs
 @@ -0,0 +1,153 @@
-+// Tint spike (not part of leanPCS): what a plain opening of the payment proof carries, by message type.
-+// Synthetic data only. Byte accounting as `opening_bytes` in spikes/whir-leanpcs/comparison/compare_payments.rs
++// pq-privacy-pools (not part of leanPCS): what a plain opening of the payment proof carries, by message type.
++// Synthetic data only. Byte accounting as `opening_bytes` in leanpcs-setup/comparison/compare_payments.rs
 +// (leanPCS's upstream membership benchmark): 24 B a stream scalar, 32 B a sibling hash, 8 B a row word.
 +//
 +// Usage: zk_dissect [shape] [fixture]   (default 1,2,0,28 and 1)
@@ -163,7 +163,7 @@ index 00000000..a8323356
 --- /dev/null
 +++ b/crates/membership/quotient/examples/zk_fill_time.rs
 @@ -0,0 +1,16 @@
-+// Tint spike: the reads-zero filler's own cost at the target size (T's kind-0 half, 8 n words, n = 2^24).
++// pq-privacy-pools: the reads-zero filler's own cost at the target size (T's kind-0 half, 8 n words, n = 2^24).
 +use primitives::field::F64;
 +use quotient::zk::fill_quotient_lanes;
 +
@@ -185,7 +185,7 @@ index 00000000..12ca995c
 --- /dev/null
 +++ b/crates/membership/quotient/examples/zk_padding_cost.rs
 @@ -0,0 +1,73 @@
-+// Tint spike (not part of leanPCS): the hiding commitment's own cost, isolated from the rest of the proof. Commit,
++// pq-privacy-pools (not part of leanPCS): the hiding commitment's own cost, isolated from the rest of the proof. Commit,
 +// open and verify one table shaped as the payment's `W` (64 dense lanes, n = 24) or `T` (n = 28, the 44 nonzero
 +// lanes of section D's filled layout among 56 kept), plain or padded (`pcs_claim::commit_padded`, `npad = nq0 + 2`).
 +// Synthetic data only.
@@ -264,7 +264,7 @@ index 00000000..4344b2b6
 --- /dev/null
 +++ b/crates/membership/quotient/examples/zk_proxy_open.rs
 @@ -0,0 +1,60 @@
-+// Tint spike (not part of leanPCS): plain openings of random tables, as proxies for what a zero-knowledge payment
++// pq-privacy-pools (not part of leanPCS): plain openings of random tables, as proxies for what a zero-knowledge payment
 +// proof would add. Synthetic data only. Byte accounting as `opening_bytes` in compare_payments.rs.
 +//
 +// Usage: zk_proxy_open <n> <nonzero lanes> <trials> [zero-last-coordinate]
@@ -332,9 +332,9 @@ index 5f49bd87..3cdf5e37 100644
  pub mod statement;
  pub mod transcript;
  pub mod tint;
-+// Tint spike: a random group in T's spare lanes, and the hiding commitment's pieces.
++// pq-privacy-pools: a random group in T's spare lanes, and the hiding commitment's pieces.
 +pub mod zk;
-+// Tint spike: the rank tests on the payment circuit.
++// pq-privacy-pools: the rank tests on the payment circuit.
 +#[cfg(test)]
 +mod zk_payment;
 diff --git a/crates/membership/quotient/src/opening.rs b/crates/membership/quotient/src/opening.rs
@@ -345,7 +345,7 @@ index ae5825b8..d1f9fb18 100644
      committed
  }
  
-+/// Tint spike: [`commit`] as a hiding commitment's level 0 (`pcs_claim::commit_padded`): `npad` padding words a
++/// pq-privacy-pools: [`commit`] as a hiding commitment's level 0 (`pcs_claim::commit_padded`): `npad` padding words a
 +/// nonzero lane, drawn from `seed`. Research code: not zero knowledge.
 +pub fn commit_padded(words: Vec<F64>, npad: usize, seed: &[u8; 32]) -> Committed {
 +    #[allow(unused_mut)]
@@ -357,7 +357,7 @@ index ae5825b8..d1f9fb18 100644
 +    committed
 +}
 +
-+/// Tint spike: [`verify`] of an opening against a hiding commitment with `npad` padding words a lane.
++/// pq-privacy-pools: [`verify`] of an opening against a hiding commitment with `npad` padding words a lane.
 +pub fn verify_padded(
 +    commitment: &Commitment,
 +    claim: &Claim,
@@ -379,7 +379,7 @@ index 429c7aa5..a61c1dda 100644
      // `w`'s top coefficient, which `q`'s coefficient `2 n` reads.
      let w_top = w_hat[n - 1];
 -    let witness = tracing::info_span!("Commit").in_scope(|| opening::commit(w_hat, false));
-+    // Tint spike: a hiding commitment's padded level 0 in `TINT_ZK_MODE=hiding` (`crate::zk`).
++    // pq-privacy-pools: a hiding commitment's padded level 0 in `TINT_ZK_MODE=hiding` (`crate::zk`).
 +    let witness = tracing::info_span!("Commit").in_scope(|| {
 +        if crate::zk::hiding_enabled() {
 +            opening::commit_padded(w_hat, crate::zk::npad(m), &crate::zk::pad_seed(randomness, b"W"))
@@ -394,7 +394,7 @@ index 429c7aa5..a61c1dda 100644
          quotients[table_slot(0, 0, n) + at] += s;
          quotients[table_slot(0, 1, n) + at] += s;
      }
-+    // Tint spike: a random group in `T`'s spare limb-3 lanes, read as zero (`crate::zk`, `TINT_ZK_FILL=1`).
++    // pq-privacy-pools: a random group in `T`'s spare limb-3 lanes, read as zero (`crate::zk`, `TINT_ZK_FILL=1`).
 +    if crate::zk::fill_enabled() {
 +        let _span = tracing::info_span!("zk fill").entered();
 +        crate::zk::fill_quotient_lanes(quotients, n, crate::zk::fill_key(randomness));
@@ -418,7 +418,7 @@ index 429c7aa5..a61c1dda 100644
      }
 -    for ((on, claim), proof) in claims.on(index, commitments).into_iter().zip(&openings.0) {
 -        opening::verify(&on, claim, proof)?;
-+    // Tint spike: in `TINT_ZK_MODE=hiding` the witness and quotient tables' openings are against padded commitments.
++    // pq-privacy-pools: in `TINT_ZK_MODE=hiding` the witness and quotient tables' openings are against padded commitments.
 +    let m = cell_vars(log_rows);
 +    let npads = if crate::zk::hiding_enabled() { [crate::zk::npad(m), 0, crate::zk::npad(m + 4)] } else { [0; 3] };
 +    for (((on, claim), proof), npad) in claims.on(index, commitments).into_iter().zip(&openings.0).zip(npads) {
@@ -436,7 +436,7 @@ index 00000000..b884783f
 --- /dev/null
 +++ b/crates/membership/quotient/src/zk.rs
 @@ -0,0 +1,128 @@
-+// Tint spike (not part of leanPCS): experiments toward a hiding commitment for the payment proof. Research code;
++// pq-privacy-pools (not part of leanPCS): experiments toward a hiding commitment for the payment proof. Research code;
 +// synthetic data only; nothing here is zero knowledge.
 +//! A random group for the quotient table `T` inside its own all-zero limb-3 lanes ("placement (ii)").
 +//!
@@ -468,7 +468,7 @@ index 00000000..b884783f
 +    pub(crate) static FILL_DELTA: std::cell::RefCell<Vec<(usize, usize, F64)>> = const { std::cell::RefCell::new(Vec::new()) };
 +}
 +
-+/// The spike's mode, `TINT_ZK_MODE` (read once): `plain` (default), `fill` (the filler alone), or `hiding` (the
++/// The experiment's mode, `TINT_ZK_MODE` (read once): `plain` (default), `fill` (the filler alone), or `hiding` (the
 +/// filler, and `W` and `T` committed with a padded level 0 and opened and verified as such: "hiding commitment only").
 +/// `TINT_ZK_FILL=1` is the same as `fill`.
 +fn mode() -> &'static str {
@@ -570,7 +570,7 @@ index 00000000..bae16161
 --- /dev/null
 +++ b/crates/membership/quotient/src/zk_payment.rs
 @@ -0,0 +1,340 @@
-+// Tint spike (not part of leanPCS): upstream's `hiding::check_uniform` (crates/membership/quotient/src/hiding.rs at
++// pq-privacy-pools (not part of leanPCS): upstream's `hiding::check_uniform` (crates/membership/quotient/src/hiding.rs at
 +// 0539959, MIT OR Apache-2.0) run on the Tint payment circuit of `crate::tint`, reporting the ranks it measures
 +// instead of only asserting them. Research code; synthetic data only.
 +//! The rank conditions of `docs/membership/PROTOCOL.md` ("Zero knowledge") on the payment circuit.
@@ -929,7 +929,7 @@ index fa39eb71..81207552 100644
      /// Which committed lanes are all zero ([`zero_lanes`]): not encoded, at the commitment nor at an opening's queried
      /// rows, and left out of the openings' lane passes. A kept codeword says itself which lanes it holds.
      zero_lanes: Vec<bool>,
-+    /// Tint spike: a hiding commitment's level-0 padding ([`commit_padded`]); `None` for leanPCS's plain one.
++    /// pq-privacy-pools: a hiding commitment's level-0 padding ([`commit_padded`]); `None` for leanPCS's plain one.
 +    pub padding: Option<L0Padding>,
  }
  
@@ -942,7 +942,7 @@ index fa39eb71..81207552 100644
 +    }
 +}
 +
-+/// Tint spike (not part of leanPCS): [`commit`] as a hiding commitment's level 0 (leanVM `riscv-exploration`, "The
++/// pq-privacy-pools (not part of leanPCS): [`commit`] as a hiding commitment's level 0 (leanVM `riscv-exploration`, "The
 +/// hiding commitment"): every committed lane that is not all zero is padded by `npad` words of `K` drawn from `seed`
 +/// (Keccak-256 of the seed and a counter, four words a block); the all-zero lanes, public, are not. The root binds
 +/// the padded codeword; the out-of-domain answer is the table's, as before. Research code: not zero knowledge.
@@ -1009,7 +1009,7 @@ index fa39eb71..81207552 100644
 +    verify_claim_paths_padded(claim, proof, 0)
 +}
 +
-+/// Tint spike: [`verify_claim`] of an opening against a hiding commitment ([`commit_padded`]) with `npad` padding
++/// pq-privacy-pools: [`verify_claim`] of an opening against a hiding commitment ([`commit_padded`]) with `npad` padding
 +/// coefficients a lane (`verifier::whir::verify_whir_padded`).
 +pub fn verify_claim_padded(claim: &PcsClaim, proof: &verifier::Proof, npad: usize) -> Result<(), verifier::VerifierError> {
 +    verify_claim_paths_padded(claim, proof, npad).map(|_| ())
@@ -1047,7 +1047,7 @@ index 87c16451..2fa16d6c 100644
  #[cfg(all(target_arch = "aarch64", target_os = "macos"))]
  const TWO_SWEEP_TILE_WORDS: usize = L3_WORDS;
  
-+/// Tint spike: a hiding commitment's padding, added to each replica's message as the first sweep reads it
++/// pq-privacy-pools: a hiding commitment's padding, added to each replica's message as the first sweep reads it
 +/// (leanVM `riscv-exploration`'s "one more butterfly layer"): `hook(lane, first_coefficient, replica, row)` adds the
 +/// padding's share to the words `row` of lane `lane` (a block of the message as the encode takes it), coefficients
 +/// `first_coefficient..first_coefficient + row.len()`, for replica `replica` of the codeword. Lane-major messages only.
@@ -1064,7 +1064,7 @@ index 87c16451..2fa16d6c 100644
 +        self.encode_two_sweep_padded_of(work, source, layout, n, log_inv_rate, on_rows, None)
 +    }
 +
-+    /// Tint spike: [`Self::encode_two_sweep_with`] of a lane-major message, each replica's message padded by `pad`
++    /// pq-privacy-pools: [`Self::encode_two_sweep_with`] of a lane-major message, each replica's message padded by `pad`
 +    /// ([`PadHook`]). Returns false, having done nothing, for a shape two sweeps do not cover or one with no first
 +    /// sweep (the padding is added in the first sweep).
 +    pub fn encode_two_sweep_padded_with(
@@ -1081,7 +1081,7 @@ index 87c16451..2fa16d6c 100644
 +        self.encode_two_sweep_padded_of(work, source, MsgLayout::LaneMajor, n, log_inv_rate, on_rows, Some((pad, pad_len)))
 +    }
 +
-+    /// Tint spike: [`Self::encode_two_sweep_blocks_with`], each replica's message padded by `pad` ([`PadHook`], its
++    /// pq-privacy-pools: [`Self::encode_two_sweep_blocks_with`], each replica's message padded by `pad` ([`PadHook`], its
 +    /// lane the block's index in `blocks`).
 +    pub fn encode_two_sweep_blocks_padded_with(
 +        &self,
@@ -1162,7 +1162,7 @@ index 87c16451..2fa16d6c 100644
                          } else {
                              &mut gathered[..]
                          };
-+                        // Tint spike: a lane-major task's gathered row 0 holds its lane's coefficients
++                        // pq-privacy-pools: a lane-major task's gathered row 0 holds its lane's coefficients
 +                        // `r0..r0 + width`; the padding lives in the first coefficients, all in row 0 when the tiles
 +                        // hold at least as many rows as it has coefficients (asserted by the caller).
 +                        if let Some((hook, first)) = pad {
@@ -1189,7 +1189,7 @@ index 0af624bf..560c41eb 100644
      (Commitment { root }, merkle_tree)
  }
  
-+/// Tint spike (not part of leanVM or leanPCS): the level-0 padding of a hiding commitment, after leanVM
++/// pq-privacy-pools (not part of leanVM or leanPCS): the level-0 padding of a hiding commitment, after leanVM
 +/// `riscv-exploration`'s "The hiding commitment" (VEIL): committed lane `b` encodes
 +/// `P_b + Ŵ_κ(X + s) Σ_{j < npad} pads[b npad + j] X_j`, `κ` the lane's log length and `s = 2^(κ + log_inv_rate)` the
 +/// first basis element past the domain, so that position `q` of its codeword is the plain one plus
@@ -1315,7 +1315,7 @@ index 0af624bf..560c41eb 100644
 +    }
 +}
 +
-+/// Tint spike: [`commit_tree_skipping_in`] of a hiding commitment: every replica's message padded as it is read
++/// pq-privacy-pools: [`commit_tree_skipping_in`] of a hiding commitment: every replica's message padded as it is read
 +/// (`AdditiveNttF64::encode_two_sweep_*_padded_with`, the padding `λ_r pads[b]` added to the first `npad`
 +/// coefficients of lane `b` in replica `r`, `λ_r` = [`pad_factor`] on that replica), the zero lanes left out as
 +/// before. Panics on a shape the two-sweep encode does not cover (the target sizes are covered).
@@ -1415,7 +1415,7 @@ index 0af624bf..560c41eb 100644
      let r = config.level_steps;
      let initial_k = config.initial_k;
      let (n_lanes, _) = l0_shape(config, log_n, witness.as_ref().len(), l0_rows, l0_tree.as_ref().len());
-+    // Tint spike: a hiding commitment's paddings, folded by the lane challenges, sent after the lane fold.
++    // pq-privacy-pools: a hiding commitment's paddings, folded by the lane challenges, sent after the lane fold.
 +    let padfold = padding.map(|p| p.folded(&r_lane_fold));
      let log_inv_rate_0 = config.log_inv_rates[0];
      let block_len_0 = 1usize << (log_n - initial_k + log_inv_rate_0);
@@ -1434,7 +1434,7 @@ index 0af624bf..560c41eb 100644
      drop(witness);
      // Ordered (dup-possible) rows for the local induce math ...
      let opened_rows_0: Vec<Vec<F64>> = images_0.iter().map(|image| l0_fold_row(image)).collect();
-+    // Tint spike: a hiding commitment's rows carry their padding (the induce above folds the plain ones, which is
++    // pq-privacy-pools: a hiding commitment's rows carry their padding (the induce above folds the plain ones, which is
 +    // what the verifier gets back by taking the folded padding's share off).
 +    let images_0: Vec<Vec<F64>> = match padding {
 +        None => images_0,
@@ -1471,7 +1471,7 @@ index 2a727e02..f5be025a 100644
      Ok(total)
  }
  
-+/// Tint spike: a hiding commitment's padding share at level-0 position `q` (leanVM `riscv-exploration`'s
++/// pq-privacy-pools: a hiding commitment's padding share at level-0 position `q` (leanVM `riscv-exploration`'s
 +/// `Padding::share`): `Ŵ_κ(q + s) Σ_j padfold[j] X_j(q)`, `s = 2^(κ + log_inv_rate)`, `X_j` the novel basis.
 +fn padding_share(padfold: &[E], q: u64, kappa: usize, log_inv_rate: usize, roots: &[K], inverses: &[K]) -> E {
 +    if padfold.is_empty() {
@@ -1509,7 +1509,7 @@ index 2a727e02..f5be025a 100644
 +    verify_whir_padded(transcript, log_n, placed, log_inv_rate, target, root, evaluate_basis, 0)
 +}
 +
-+/// Tint spike: [`verify_whir`] of a hiding commitment whose level-0 lanes carry `npad` padding coefficients
++/// pq-privacy-pools: [`verify_whir`] of a hiding commitment whose level-0 lanes carry `npad` padding coefficients
 +/// (`0`: plain). After the lane fold it reads the folded padding, and takes its share off each level-0 query's
 +/// folded row. The query counts are the plain ones.
 +#[allow(clippy::too_many_arguments)]

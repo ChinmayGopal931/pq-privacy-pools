@@ -8,7 +8,7 @@ This directory rebuilds the proof circuits of three deployed privacy protocols o
 
 Every hash of the originals (MiMC, Pedersen, Poseidon) is replaced by Keccak-256, one Keccak call for one original hash call. RAILGUN's signature check on an elliptic curve is replaced by a hash-based check. Everything else is meant to be the original statement: the same private and public values, the same checks, the same tree depths. The mapping tables below say, line by line, what was kept, what was replaced and what was left out.
 
-These circuits replace two looser ones in [the earlier comparison](../comparison/README.md): its `withdrawal` case was a simplified bearer note, and its `change` case used the note format of Tint, an experimental pool, not RAILGUN's.
+These circuits replace two looser ones in [the earlier comparison](../leanpcs-setup/comparison/README.md): its `withdrawal` case was a simplified bearer note, and its `change` case used the note format of Tint, an experimental pool, not RAILGUN's.
 
 ## What was shown and what was not
 
@@ -20,7 +20,7 @@ Shown, by running code on synthetic inputs:
 
 Not shown:
 
-- **Nothing here is zero knowledge, secure or post-quantum because it ran.** The prototype's proofs are not zero knowledge: the proof data exposes values that depend on the witness. The leanPCS repository says so itself, and [a separate study](../zk/README.md) looks at what hiding would cost.
+- **Nothing here is zero knowledge, secure or post-quantum because it ran.** The prototype's proofs are not zero knowledge: the proof data exposes values that depend on the witness. The leanPCS repository says so itself, and [a separate study](../zero-knowledge/README.md) looks at what hiding would cost.
 - Tables of 2^23 rows are outside the prototype's security parameters. Three of the six deployed shapes measured here need one. Those results measure speed and size only, and are marked wherever they appear.
 - No pool contract was built. The contract tested here is the proof verifier alone. The pool's own work (recomputing the digest of the public values, checking the root and the nullifier, moving tokens) is described but not run.
 - The contract does not check the proof data. In the leanPCS draft, the protocol checks it once for a whole block. Here only Rust checks it.
@@ -94,7 +94,7 @@ python3 summarize.py | diff -u results.json -
 
 With no further arguments, `measure.sh` proves the six deployed shapes three times each. The three that need a 2^23-row table take about 12 GiB of memory. To run fewer, name the cases, for example `sh measure.sh "$work/target/release/examples/pool_proofs" tornado:20 railgun:1:2:16`.
 
-[The build](build.sh) first runs [the comparison's build](../comparison/build.sh), which makes a patched checkout of [leanPCS](https://github.com/leanEthereum/leanPCS/tree/053995903ac65b735b85cfc891de23bec009efa4) at commit `0539959`. It then applies [one line](pools.patch) that registers the new module and copies in [the sources](overlay). `LEANPCS_SOURCE` can name a local Git mirror. The last command checks the recorded [summary](results.json) against the raw logs in [`logs`](logs) and [`rows.csv`](rows.csv); to summarize new measurements, put the new log in `logs/` under a name that starts with `runs-`.
+[The build](build.sh) first runs [the comparison's build](../leanpcs-setup/comparison/build.sh), which makes a patched checkout of [leanPCS](https://github.com/leanEthereum/leanPCS/tree/053995903ac65b735b85cfc891de23bec009efa4) at commit `0539959`. It then applies [one line](pools.patch) that registers the new module and copies in [the sources](overlay). `LEANPCS_SOURCE` can name a local Git mirror. The last command checks the recorded [summary](results.json) against the raw logs in [`logs`](logs) and [`rows.csv`](rows.csv); to summarize new measurements, put the new log in `logs/` under a name that starts with `runs-`.
 
 `pool_proofs` takes a circuit, its shape and a fixture number, for example `tornado 20 1`, `railgun 2 2 16 1` or `privacy-pools 32 32 1`. The fixture number seeds synthetic inputs. It is not a source of private randomness.
 
@@ -426,7 +426,7 @@ Each claim is marked **ran** (code was run and the log is kept), **read** (read 
 | What each original circuit contains | read | the pinned sources linked in each section; circomlib `v2.0.5` for `EdDSAPoseidonVerifier`, `Switcher`, `MultiMux1`, `LessEqThan` |
 | Deployed depths: Tornado Cash 20, RAILGUN 16, Privacy Pools up to 32 and 32 | read | `Withdraw(20)` in `withdraw.circom`; `TREE_DEPTH` in `Commitments.sol`; `MAX_TREE_DEPTH` in `State.sol` and `params: [32]` in `src/index.ts` |
 | RAILGUN shapes 1 x 2, 1 x 3, 2 x 2, 2 x 3 exist | read | `lib/circuitConfigs.js` |
-| A 2^23-row table is outside the prototype's security parameters | read | [`../leanpcs.patch`](../leanpcs.patch), the comment on `MAX_LOG_ROWS` |
+| A 2^23-row table is outside the prototype's security parameters | read | [`../leanpcs-setup/leanpcs.patch`](../leanpcs-setup/leanpcs.patch), the comment on `MAX_LOG_ROWS` |
 | The prototype's proof data is not zero knowledge | read | leanPCS `AGENTS.md` at the pinned commit |
 | Gas of the digest a pool would compute (66 to 84 gas) | inferred | the EVM's price for `keccak256`: 30 gas plus 6 a word |
 | Savings from a narrower Tornado Cash digest or a RAILGUN message without the root | inferred | preimage lengths against the 136-byte block of Keccak-256 |

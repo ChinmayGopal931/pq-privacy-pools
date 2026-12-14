@@ -1,5 +1,5 @@
 #!/bin/sh
-# Plain and modified provers from one binary, back to back, one case per process, as ../../comparison/measure.sh
+# Plain and modified provers from one binary, back to back, one case per process, as ../../leanpcs-setup/comparison/measure.sh
 # runs them (swap counters before and after each process). Usage:
 #   measure_modes.sh <compare_payments> <case> "<trials>" <VAR> "<value for plain> <value for modified>"
 # e.g. measure_modes.sh "$bin" change28 "1 2 3" TINT_ZK_FILL "0 1"

@@ -1,6 +1,6 @@
 # Reproducing the leanPCS payment comparison
 
-The [article](../../../docs/ethresearch-post-draft.md) compares four proof runs and 96 circuit sizes. The [technical report](../../../docs/whir-leanpcs-spike.md) also covers the older pool experiments.
+This folder compares four proof runs on the patched leanPCS prototype and counts the circuit sizes of 96 transfer shapes. The first experiment, a Tint-style pool spend measured end to end, is described in [the folder above](../README.md).
 
 ## Check the results without compiling Rust
 

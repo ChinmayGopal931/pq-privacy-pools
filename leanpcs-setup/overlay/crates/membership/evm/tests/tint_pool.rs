@@ -1,4 +1,4 @@
-// Tint spike (not part of leanPCS). Drives `spikes/whir-leanpcs/pool` (a Keccak-note pool on Tint's skew-MMR) on the
+// pq-privacy-pools (not part of leanPCS). Drives `leanpcs-setup/pool` (a Keccak-note pool on Tint's skew-MMR) on the
 // prototype's EVM: deposits rebuild the accumulator the proofs use, then a whole spend runs and is measured.
 //! `cargo test --release -p evm --test tint_pool -- --ignored --nocapture` (run.sh copies the pool's bytecode first).
 //! `TINT_PART=split` spends five inputs (5x5x2, six proofs, six claim frames); `TINT_CIPHERTEXT=bytes` sizes each

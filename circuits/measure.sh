@@ -1,6 +1,6 @@
 #!/bin/sh
 # Prove each case in its own process, one at a time, and record around each run the system's swap counters (in
-# pages, as ../comparison/measure.sh records them), the free and inactive pages, the swap in use and the one-minute
+# pages, as ../leanpcs-setup/comparison/measure.sh records them), the free and inactive pages, the swap in use and the one-minute
 # load average. The process's own peak memory is recorded twice: by the program (peak resident set) and by
 # /usr/bin/time where it reports it (peak resident set and peak memory footprint, which also counts the process's
 # compressed and swapped pages).

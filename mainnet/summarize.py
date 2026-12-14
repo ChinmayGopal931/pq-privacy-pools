@@ -6,8 +6,8 @@ Run in this directory:  python3 -B summarize.py | diff -u results.json -
 
 Every measured number is read from raw/<protocol>/<hash>.json, written by measure.py, and
 this script asserts the checks that make those numbers trustworthy. The frame-transaction
-figures are computed here by calling gas_case in ../model.py and aggregated_case in
-../aggregated_signature.py with the measured inputs. Those two files are imported, not
+figures are computed here by calling gas_case in ../gas/model.py and aggregated_case in
+../gas/aggregated_signature.py with the measured inputs. Those two files are imported, not
 changed. The mempool arithmetic uses constants read from the draft texts named in README.md.
 """
 import json
@@ -17,11 +17,12 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
+GAS = HERE.parent / "gas"
+sys.path.insert(0, str(GAS))
 from aggregated_signature import aggregated_case  # noqa: E402
 from model import SLOT, STATEMENT, gas_case  # noqa: E402
 
-LEANPCS_CHECK = 16_013        # placeholder for one leanPCS proof check ("change" in ../estimates.json)
+LEANPCS_CHECK = 16_013        # placeholder for one leanPCS proof check ("change" in ../gas/estimates.json)
 MAX_VERIFY_GAS = 100_000      # EIP-8141, Mempool, Constants
 PCS_VERIFY_GAS = 30_000       # leanPCS draft, provisional, per distinct statement, mempool only
 COLD_ACCOUNT_ACCESS = 3_000   # EIP-8038; the leanPCS verifier charges it before running the PIOP contract
@@ -46,14 +47,14 @@ def without_frame_limit(name, args, kwargs):
             "a = json.loads(sys.argv[2]); "
             "print(json.dumps({'gas_case': gas_case, 'aggregated_case': aggregated_case}"
             "[a['name']](*a['args'], **a['kwargs'])))")
-    out = subprocess.run([sys.executable, "-O", "-B", "-c", code, str(HERE.parent),
+    out = subprocess.run([sys.executable, "-O", "-B", "-c", code, str(GAS),
                           json.dumps({"name": name, "args": args, "kwargs": kwargs})],
                          capture_output=True, text=True, check=True)
     return json.loads(out.stdout)
 
 
 def frames(inputs):
-    """The six frame-transaction cases of ../aggregated_signature.py for one transaction."""
+    """The six frame-transaction cases of ../gas/aggregated_signature.py for one transaction."""
     args = dict(slots=inputs["new_slots"], app_bytes=inputs["calldata_bytes"],
                 zeros=inputs["zero_bytes"], common=inputs["everything_else"])
     groth, pcs = inputs["verifier_gas"], LEANPCS_CHECK
@@ -241,7 +242,7 @@ def build():
                    ".amsterdam_minus_control and the railgun fields: read from a public endpoint or "
                    "produced by a local Anvil 1.10.1 replay",
             "estimate": "transactions[].frame_estimates and medians_by_kind[].frame_estimates: computed "
-                        "by ../model.py and ../aggregated_signature.py from draft rules; nothing executes them",
+                        "by ../gas/model.py and ../gas/aggregated_signature.py from draft rules; nothing executes them",
             "read": "addresses (from the projects' repositories) and constants_read_from_drafts",
             "inferred": "transactions[].mempool_budget: arithmetic on measured gas and draft constants",
         },

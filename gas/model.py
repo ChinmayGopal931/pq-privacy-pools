@@ -95,7 +95,7 @@ def summarize():
     assert all(r["fresh_slots"] == slots and r["tx_data_bytes"] == size for r in pay)
     residuals = {r["receipt_gas"] - 21000 - weighted(size, r["zero_bytes"]) - groth for r in pay}
     assert len(residuals) == 1
-    runs = json.loads((HERE.parent / "comparison/results.json").read_text())["runs"]
+    runs = json.loads((HERE.parent / "leanpcs-setup" / "comparison" / "results.json").read_text())["runs"]
     pts = {r["case"]: r for r in runs}
     reductions = {}
     for r in runs:

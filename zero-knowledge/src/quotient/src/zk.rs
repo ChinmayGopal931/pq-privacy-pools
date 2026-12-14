@@ -1,4 +1,4 @@
-// Tint spike (not part of leanPCS): experiments toward a hiding commitment for the payment proof. Research code;
+// pq-privacy-pools (not part of leanPCS): experiments toward a hiding commitment for the payment proof. Research code;
 // synthetic data only; nothing here is zero knowledge.
 //! A random group for the quotient table `T` inside its own all-zero limb-3 lanes ("placement (ii)").
 //!
@@ -30,7 +30,7 @@ thread_local! {
     pub(crate) static FILL_DELTA: std::cell::RefCell<Vec<(usize, usize, F64)>> = const { std::cell::RefCell::new(Vec::new()) };
 }
 
-/// The spike's mode, `TINT_ZK_MODE` (read once): `plain` (default), `fill` (the filler alone), or `hiding` (the
+/// The experiment's mode, `TINT_ZK_MODE` (read once): `plain` (default), `fill` (the filler alone), or `hiding` (the
 /// filler, and `W` and `T` committed with a padded level 0 and opened and verified as such: "hiding commitment only").
 /// `TINT_ZK_FILL=1` is the same as `fill`.
 fn mode() -> &'static str {
