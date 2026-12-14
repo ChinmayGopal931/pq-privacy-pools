@@ -411,6 +411,8 @@ Two shapes:
 | RAILGUN 2x3 | fresh | 1,172,035 | 1,566,095 | 1,119,424 | 935,150 | 905,402 |
 | RAILGUN 2x3 | steady | 1,191,420 | 1,571,380 | 1,119,424 | 910,864 | 783,172 |
 
+The leanSPHINCS column uses the 5,646-byte signature in EIP-8141. With the 6,772-byte signature that ethereum/lean-sphincs moved to on 2026-12-14, each figure in that column is 72,320 higher ([`gas/signature_size.py`](../gas/signature_size.py)).
+
 What it says:
 
 - **Both shapes fit the public mempool's validation budget.** The pool's validation prefix (echo proof frame, expiry and recent-root frames, `pool_verify`, and the leanPCS draft's 30,000-gas `PCS_VERIFY_GAS`) uses about 66,000 to 68,000 gas of the 100,000 `MAX_VERIFY_GAS` allows; the wallet shape uses 63,000 (aggregated) or 82,000 (inline). With a Groth16 check, the smallest validation prefix for such a pool is 211,828 gas ([ethresear.ch/t/25889](https://ethresear.ch/t/25889), read).

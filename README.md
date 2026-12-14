@@ -65,7 +65,7 @@ Each folder's README has the exact commands. Most folders can be checked in seco
 | `circuits/` | `python3 -B summarize.py \| diff -u results.json -` | `build.sh`, the unit tests, `pool_rows`, `measure.sh` | Build from an empty directory: about 3 minutes. Unit tests: about 4 s. Each proof: about 5 s at 2^22 rows, 20 to 25 s at 2^23 rows with about 12 GiB of memory. |
 | `contracts/` | `harness/summarize.py WORK_DIR OUT_DIR` rebuilds `results.json` from the raw records, but starts Anvil 1.10.1 for two small measurements | `reproduce.sh` with Foundry 1.10.1 | About 20 minutes from empty directories. |
 | `mainnet/` | `python3 -B summarize.py \| diff -u results.json -` | `measure.py` per transaction, with Foundry 1.10.1 and public RPC endpoints | About 2 minutes per transaction. |
-| `gas/` | `python3 -B model.py \| diff -u estimates.json -` and the same for `aggregated_signature.py` and `glamsterdam/summarize.py` | `repeat.sh` and `glamsterdam/repeat-forks.sh`, with a checkout of Tint | Not recorded. |
+| `gas/` | `python3 -B model.py \| diff -u estimates.json -` and the same for `aggregated_signature.py`, `signature_size.py` and `glamsterdam/summarize.py` | `repeat.sh` and `glamsterdam/repeat-forks.sh`, with a checkout of Tint | Not recorded. |
 | `zero-knowledge/` | none; the results are logs | `scripts/build_zk.sh`, then the commands in its README | Build: a few minutes. The tamper test: under a second. The rank test at 2^22 rows: about 6 minutes. |
 
 The Rust builds clone leanPCS from GitHub. `LEANPCS_SOURCE` may name a local Git mirror instead. Run one heavy job at a time on a 16 GB machine.

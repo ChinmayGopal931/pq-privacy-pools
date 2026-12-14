@@ -1,0 +1,98 @@
+{
+  "eip_8141_43e55e93": {
+    "key_and_signature_bytes": 5682,
+    "estimates": {
+      "tornado withdrawal, relayer via router": 589760,
+      "privacypools partial withdrawal (relayed)": {
+        "signature_in_transaction": 889712,
+        "aggregated": 722770,
+        "difference": 166942
+      },
+      "railgun transfer 1x2": {
+        "signature_in_transaction": 919104,
+        "aggregated": 751179,
+        "difference": 167925
+      },
+      "railgun transfer 2x2": {
+        "signature_in_transaction": 1019072,
+        "aggregated": 865096,
+        "difference": 153976
+      },
+      "railgun transfer 2x3": {
+        "signature_in_transaction": 1119424,
+        "aggregated": 910864,
+        "difference": 208560
+      }
+    },
+    "tornado_by_proof_system": {
+      "relayer, via router": {
+        "groth16": 633385,
+        "leanpcs": 589760,
+        "leanpcs_minus_groth16": -43625
+      },
+      "relayer, via router, new recipient": {
+        "groth16": 625063,
+        "leanpcs": 589760,
+        "leanpcs_minus_groth16": -35303
+      },
+      "direct, via router": {
+        "groth16": 555340.0,
+        "leanpcs": 589760.0,
+        "leanpcs_minus_groth16": 34420.0
+      },
+      "direct, to the pool": {
+        "groth16": 522618.5,
+        "leanpcs": 587712.0,
+        "leanpcs_minus_groth16": 65093.5
+      }
+    }
+  },
+  "lean_sphincs_b8baf1bf": {
+    "key_and_signature_bytes": 6812,
+    "estimates": {
+      "tornado withdrawal, relayer via router": 662080,
+      "privacypools partial withdrawal (relayed)": {
+        "signature_in_transaction": 962032,
+        "aggregated": 722770,
+        "difference": 239262
+      },
+      "railgun transfer 1x2": {
+        "signature_in_transaction": 991424,
+        "aggregated": 751179,
+        "difference": 240245
+      },
+      "railgun transfer 2x2": {
+        "signature_in_transaction": 1091392,
+        "aggregated": 865096,
+        "difference": 226296
+      },
+      "railgun transfer 2x3": {
+        "signature_in_transaction": 1191744,
+        "aggregated": 910864,
+        "difference": 280880
+      }
+    },
+    "tornado_by_proof_system": {
+      "relayer, via router": {
+        "groth16": 651465,
+        "leanpcs": 662080,
+        "leanpcs_minus_groth16": 10615
+      },
+      "relayer, via router, new recipient": {
+        "groth16": 643143,
+        "leanpcs": 662080,
+        "leanpcs_minus_groth16": 18937
+      },
+      "direct, via router": {
+        "groth16": 590496.0,
+        "leanpcs": 662080.0,
+        "leanpcs_minus_groth16": 71584.0
+      },
+      "direct, to the pool": {
+        "groth16": 588448.0,
+        "leanpcs": 660032.0,
+        "leanpcs_minus_groth16": 71584.0
+      }
+    }
+  }
+}

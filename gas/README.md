@@ -80,3 +80,13 @@ python3 -B aggregated_signature.py | diff -u aggregated_signature.json -
 ```
 
 EIP-8288 gives the dependency a 32-byte leanSPHINCS key and EIP-8141 a 36-byte one. The calculation follows the 96-byte triple as EIP-8288 writes it.
+
+## A larger leanSPHINCS signature
+
+EIP-8141 lists a 36-byte key and a 5,646-byte signature, and the recorded results use those. On 2026-12-14 [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs/tree/b8baf1bfaf5037632236cad4cb3479dfc36985fb#readme) moved to a 40-byte key and a 6,772-byte signature. [A third calculation](signature_size.py) recomputes the signature-in-the-transaction estimates at both sizes from the inputs in `../mainnet/results.json` and `../contracts/results.json`, and checks that the first size reproduces the recorded figures.
+
+```sh
+python3 -B signature_size.py | diff -u signature_size.json -
+```
+
+The larger signature adds 72,320 gas to each estimate, 1,130 bytes at 64 gas per byte.
