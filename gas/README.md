@@ -62,14 +62,14 @@ The [calculation](model.py) follows [EIP-8141](https://github.com/ethereum/EIPs/
 python3 -B - <<'PY'
 from model import gas_case
 for pcs, check in [(False, 201218), (True, 16013)]:
-    for common in [150000, 270053, 300000]:
+    for common in [150000, 270053, 290000]:
         v = gas_case("leanSPHINCS", pcs, slots=4, app_bytes=2564,
                      zeros=1534, verify=check, common=common)
         print(pcs, common, v["total"])
 PY
 ```
 
-The two cases coincide at 270,053 under these assumptions. The true cost of a deployed private transfer remains unknown.
+The two cases coincide at 270,053 under these assumptions. `gas_case` asserts that `common` plus the verifier cost fits the application frame's 500,000 gas, so the Groth16 case stops at a `common` of 298,782. The true cost of a deployed private transfer remains unknown.
 
 ## Aggregate the wallet signature
 
