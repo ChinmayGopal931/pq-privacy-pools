@@ -106,7 +106,7 @@ The gas for the chains and the pool statements is the contract's execution on sa
 
 What this shows: from 65 to 55,316 permutations the contract's gas goes from 26,946 to 35,452 and the calldata stays 577 bytes. What it does not show: the chain is leanVM's own test loop, with a different mix of instructions from a pool statement, so its first-proof times are not a pool's.
 
-The route's own ceiling is far above a pool statement. leanPCS documents a capacity of about 2^16 permutations for the first proof, and a signature of its hash-based scheme at about 138 permutations. So a hash-based signature check inside a RAILGUN transfer, which `../circuits` had to replace by knowledge of a key, would fit here. (Inferred from those two figures. Not built.)
+The route's own ceiling is far above a pool statement. leanPCS documents a capacity of about 2^16 permutations for the first proof. How much of that a signature check takes depends on the scheme. leanPCS's reference workload is XMSS signatures, the scheme meant for validators, at about 138 permutations each. A wallet would use leanSPHINCS, which takes about 920: leanVM's benchmark of 500 leanSPHINCS signatures runs 2^18.818 permutations. So a leanSPHINCS check inside a RAILGUN transfer, which `../circuits` had to replace by knowledge of a key, would fit here. (Inferred from those figures. Not built.)
 
 ## Stage by stage
 
@@ -336,8 +336,9 @@ Each claim is marked **ran** (code was run and the log is kept), **read** (read 
 | The route has no zero-knowledge design | read | leanPCS `docs/leanvm/rec/SPEC-REC.md` §2.1; `AGENTS.md`, "Security notes" |
 | Machine-checked bounds are at the reference shape; other shapes are modelled | read | leanPCS `AGENTS.md`, `docs/leanvm/univariate/KECCAK.md`, "What remains" |
 | The first proof's tables are 2^20, 2^22 and 2^18 words for the pool statements | ran | `logs/*.circuit.txt`, the lines "first proof, table" |
-| The first proof's capacity is about 2^16 permutations; a signature is about 138 | read | leanPCS `docs/leanvm/univariate/KECCAK.md` |
-| A hash-based signature check would fit a RAILGUN program | inferred | from the two figures above |
+| The first proof's capacity is about 2^16 permutations; an XMSS signature is about 138 | read | leanPCS `docs/leanvm/univariate/KECCAK.md` |
+| A leanSPHINCS signature is about 920 permutations | inferred | leanVM `README.md` at `652b0d5b7`, read on 2026-12-23: 500 signatures, 2^18.818 `KECCAK` rows |
+| A leanSPHINCS check would fit a RAILGUN program | inferred | the capacity and the leanSPHINCS figure above |
 | A clean run of the second proof is not possible on this laptop while it is in use | inferred | the footprint against 16 GB; six heavy runs, none clean |
 | leanPCS's `pipeline` test would not fit this machine | inferred | its documented 15.6 GB; the lighter test's swap-out |
 | The draft pricing of 63,328 gas | inferred | leanPCS's formula on the measured sizes (`draft_model_gas` in the logs) |
